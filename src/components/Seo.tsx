@@ -19,7 +19,7 @@ type SeoProps = {
   /** Page name; rendered as `{templateTitle} | {site name}`. */
   templateTitle?: string;
   description?: string;
-  /** Absolute URL of a page-specific preview; the site badge otherwise. */
+  /** Absolute URL of a page-specific preview; the hero shot otherwise. */
   image?: string;
   ogType?: 'website' | 'article';
 };
@@ -28,8 +28,6 @@ const OG_LOCALES: Record<Locale, string> = {
   pl: 'pl_PL',
   en: 'en_US',
 };
-
-const OG_IMAGE = `${SITE_URL}/favicon/large-og.ico`;
 
 export default function Seo({
   templateTitle,
@@ -54,7 +52,8 @@ export default function Seo({
     ? `${templateTitle} | ${t.seoSiteName}`
     : t.seoTitle;
   const desc = description ?? t.seoDescription;
-  const ogImage = image ?? OG_IMAGE;
+  const siteImage = `${SITE_URL}/og-${locale}.jpg`;
+  const ogImage = image ?? siteImage;
 
   const organizationSchema = {
     '@context': 'https://schema.org',
@@ -65,7 +64,7 @@ export default function Seo({
     description: desc,
     url: SITE_URL,
     logo: `${SITE_URL}/logo_short.png`,
-    image: OG_IMAGE,
+    image: siteImage,
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE,
     vatID: VAT_ID,
@@ -112,6 +111,12 @@ export default function Seo({
       <meta property='og:description' content={desc} />
       <meta property='og:title' content={title} />
       <meta name='image' property='og:image' content={ogImage} />
+      {!image && (
+        <>
+          <meta property='og:image:width' content='1200' />
+          <meta property='og:image:height' content='630' />
+        </>
+      )}
       <meta property='og:locale' content={OG_LOCALES[locale]} />
       {(Object.keys(OG_LOCALES) as Locale[])
         .filter((l) => l !== locale)
