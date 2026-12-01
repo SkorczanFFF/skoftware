@@ -41,21 +41,9 @@ export function usePortfolioScroll(
       const last = panels.length - 1;
       const getScroll = () => track.scrollWidth - window.innerWidth;
       let current = 0;
-      let settled = 0;
 
       lastRef.current = last;
       onActive(0);
-
-      // Direction is judged against the project the track last rested on, not
-      // ScrollTrigger's last tick: Lenis's final frame can step back a fraction
-      // of a pixel and send the snap home. Called repeatedly, so it stays pure.
-      const snapTo = (value: number) => {
-        const at = value * last;
-        const near = Math.round(at);
-        if (Math.abs(at - near) < 0.02) return near / last;
-        const next = at > settled ? Math.ceil(at) : Math.floor(at);
-        return Math.min(last, Math.max(0, next)) / last;
-      };
 
       const tween = gsap.to(track, {
         x: () => -getScroll(),
@@ -64,9 +52,7 @@ export function usePortfolioScroll(
         onUpdate(this: gsap.core.Tween) {
           const progress = this.progress();
           progressRef.current?.style.setProperty('--progress', `${progress}`);
-          const at = progress * last;
-          const index = Math.round(at);
-          if (Math.abs(at - index) < 0.001) settled = index;
+          const index = Math.round(progress * last);
           if (index !== current) {
             current = index;
             onActive(index);
@@ -78,18 +64,6 @@ export function usePortfolioScroll(
           scrub: 1,
           end: () => `+=${getScroll()}`,
           invalidateOnRefresh: true,
-          // No inertia: snap reads speed off the scrubbed tween, still catching
-          // up when the wheel stops, and would overshoot by a project or two.
-          snap:
-            last > 0
-              ? {
-                  snapTo,
-                  inertia: false,
-                  duration: { min: 0.2, max: 0.6 },
-                  delay: 0.05,
-                  ease: 'power1.inOut',
-                }
-              : undefined,
         },
       });
       triggerRef.current = tween.scrollTrigger ?? null;

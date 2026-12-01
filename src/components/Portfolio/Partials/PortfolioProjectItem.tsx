@@ -128,6 +128,7 @@ export default function PortfolioProjectItem({
 }: PortfolioProjectItemProps): React.JSX.Element {
   const { t } = useLocale();
   const [view, setView] = useState(0);
+  const [peek, setPeek] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const descriptionId = useId();
 
@@ -155,7 +156,12 @@ export default function PortfolioProjectItem({
         )}
       </div>
 
-      <div className='relative order-1 overflow-hidden border-2 border-orange md:col-start-1 md:row-start-2'>
+      {/* Mouse only: a tap would flip the shot until the next tap elsewhere. */}
+      <div
+        onPointerEnter={(event) => setPeek(event.pointerType === 'mouse')}
+        onPointerLeave={() => setPeek(false)}
+        className='relative order-1 overflow-hidden border-2 border-orange md:col-start-1 md:row-start-2'
+      >
         <img
           src={project.pic}
           alt={t.screenshotOf.replace('{title}', project.title)}
@@ -169,7 +175,7 @@ export default function PortfolioProjectItem({
             alt={t.screenshotAltView.replace('{title}', project.title)}
             aria-hidden={view === 0 || undefined}
             loading='lazy'
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 motion-reduce:transition-none ${view === 1 ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 motion-reduce:transition-none ${(view === 1) !== (peek && !inert) ? 'opacity-100' : 'opacity-0'}`}
           />
         )}
       </div>
