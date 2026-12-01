@@ -1,3 +1,4 @@
+import { Billboard } from '@react-three/drei';
 import { ThreeElements, useLoader } from '@react-three/fiber';
 import React, { useEffect } from 'react';
 import * as THREE from 'three';
@@ -6,9 +7,7 @@ import type { GyroRef } from '@/hooks/useDeviceOrientation';
 import type { TactilePulseRefs } from '@/hooks/useTactilePulse';
 import type { ViewportTier } from '@/hooks/useViewport';
 
-import Background, {
-  Vector3Tuple,
-} from '@/components/Hero/Partials/Background';
+import Background from '@/components/Hero/Partials/Background';
 import HeroBioParticles from '@/components/Hero/Partials/imageParticles/HeroBioParticles';
 import ImageParticleField from '@/components/Hero/Partials/imageParticles/ImageParticleField';
 
@@ -46,23 +45,22 @@ const Scene = ({
     if (onReady) requestAnimationFrame(() => onReady());
   }, [onReady]);
 
-  const portraitParticlesLocalX = (cfg.targetX - cfg.groupX) / cfg.scale;
+  const portraitX = cfg.groupX + (cfg.targetX - cfg.groupX) / cfg.scale;
 
   return (
     <group {...groupProps} dispose={null} scale={cfg.scale}>
-      <ImageParticleField
-        position={
-          [cfg.groupX, isMobile ? -2.429 : -1.029, -2.504] as Vector3Tuple
-        }
-        imagePath='/me.webp'
-        targetWidth={12.5}
-        threshold={80}
-        maxSampleWidth={220}
-        particlesPosition={[portraitParticlesLocalX, 0, 0]}
-        enableHover={!isMobile}
-        pulse={pulse}
-        excludeY={PORTRAIT_EXCLUDE_Y}
-      />
+      {/* Float would otherwise tilt it. */}
+      <Billboard position={[portraitX, isMobile ? -2.429 : -1.029, -2.504]}>
+        <ImageParticleField
+          imagePath='/me.webp'
+          targetWidth={12.5}
+          threshold={80}
+          maxSampleWidth={220}
+          enableHover={!isMobile}
+          pulse={pulse}
+          excludeY={PORTRAIT_EXCLUDE_Y}
+        />
+      </Billboard>
       <HeroBioParticles pulse={pulse} isMobile={isMobile} />
       <Background variant={isMobile ? 'mobile' : 'desktop'} gyroRef={gyroRef} />
     </group>

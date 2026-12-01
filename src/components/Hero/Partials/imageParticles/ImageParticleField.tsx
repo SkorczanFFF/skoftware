@@ -26,9 +26,7 @@ type CoreProps = ThreeElements['group'] & {
   threshold?: number;
   targetWidth?: number;
   maxSampleWidth?: number;
-  particlesPosition?: [number, number, number];
   enableHover?: boolean;
-  enableYawWobble?: boolean;
   idleRandom?: number;
   hoverRandom?: number;
   idleSize?: number;
@@ -88,9 +86,7 @@ function ImageParticleFieldCore({
   threshold = 20,
   targetWidth = 6.8,
   maxSampleWidth = 260,
-  particlesPosition = [0, 0, 0],
   enableHover = true,
-  enableYawWobble = true,
   idleRandom = 0.06,
   hoverRandom = 2,
   idleSize = 0.06,
@@ -101,7 +97,6 @@ function ImageParticleFieldCore({
   excludeY,
   ...props
 }: CoreProps) {
-  const groupRef = useRef<THREE.Group>(null);
   const particleMeshRef = useRef<THREE.Mesh>(null);
   const hoveringRef = useRef(false);
   const alphaMap = useMemo(() => sampleAlphaMap(texture), [texture]);
@@ -152,11 +147,6 @@ function ImageParticleFieldCore({
 
   useFrame((state, delta) => {
     uniforms.uTime.value = state.clock.getElapsedTime();
-
-    if (enableYawWobble && groupRef.current) {
-      groupRef.current.rotation.y =
-        Math.sin(state.clock.elapsedTime * 0.18) * 0.045;
-    }
 
     const t = 1 - Math.pow(0.1, delta);
 
@@ -259,14 +249,8 @@ function ImageParticleFieldCore({
   if (!geometryData) return null;
 
   return (
-    <group ref={groupRef} {...props}>
-      <mesh
-        position={[
-          particlesPosition[0],
-          particlesPosition[1],
-          particlesPosition[2] - 0.08,
-        ]}
-      >
+    <group {...props}>
+      <mesh position={[0, 0, -0.08]}>
         <planeGeometry
           args={[geometryData.planeWidth, geometryData.planeHeight]}
         />
@@ -282,7 +266,6 @@ function ImageParticleFieldCore({
       <mesh
         ref={particleMeshRef}
         geometry={geometryData.geometry}
-        position={particlesPosition}
         frustumCulled={false}
       >
         <shaderMaterial
@@ -300,7 +283,6 @@ function ImageParticleFieldCore({
 
       {enableHover ? (
         <mesh
-          position={particlesPosition}
           onPointerMove={(e) => {
             if (!alphaMap || !e.uv) {
               hoveringRef.current = false;
