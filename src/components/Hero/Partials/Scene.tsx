@@ -12,7 +12,7 @@ import Background, {
 import HeroBioParticles from '@/components/Hero/Partials/imageParticles/HeroBioParticles';
 import ImageParticleField from '@/components/Hero/Partials/imageParticles/ImageParticleField';
 
-useLoader.preload(THREE.TextureLoader, '/me.png');
+useLoader.preload(THREE.TextureLoader, '/me.webp');
 
 // The portrait sits on the right, opposite the offer copy, and centred on
 // phones where the copy splits above and below it (Hero).
@@ -21,6 +21,8 @@ const SCENE_CONFIG = {
   tablet: { scale: 1.15, groupX: 4, targetX: 1 },
   desktop: { scale: 1.5, groupX: 10, targetX: 6 },
 } as const;
+
+const PORTRAIT_EXCLUDE_Y: [number, number] = [106, 432];
 
 type SceneProps = ThreeElements['group'] & {
   onReady?: () => void;
@@ -52,14 +54,14 @@ const Scene = ({
         position={
           [cfg.groupX, isMobile ? -2.429 : -1.029, -2.504] as Vector3Tuple
         }
-        imagePath='/me.png'
+        imagePath='/me.webp'
         targetWidth={12.5}
         threshold={80}
         maxSampleWidth={220}
         particlesPosition={[portraitParticlesLocalX, 0, 0]}
         enableHover={!isMobile}
         pulse={pulse}
-        excludeY={[106, 432]}
+        excludeY={PORTRAIT_EXCLUDE_Y}
       />
       <HeroBioParticles pulse={pulse} isMobile={isMobile} />
       <Background variant={isMobile ? 'mobile' : 'desktop'} gyroRef={gyroRef} />

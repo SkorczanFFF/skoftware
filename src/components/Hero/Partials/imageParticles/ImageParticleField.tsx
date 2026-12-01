@@ -144,11 +144,6 @@ function ImageParticleFieldCore({
   );
 
   useEffect(() => {
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.needsUpdate = true;
-  }, [texture]);
-
-  useEffect(() => {
     const geo = geometryData?.geometry;
     return () => {
       geo?.dispose();

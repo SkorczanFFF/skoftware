@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 
 import { prefersReducedMotion } from '@/lib/motion';
 
@@ -90,5 +90,5 @@ export function useTactilePulse(opts: Options): TactilePulseRefs {
     };
   }, [durationMs, maxPulses, haptic]);
 
-  return { pulses, duration: durationMs };
+  return useMemo(() => ({ pulses, duration: durationMs }), [durationMs]);
 }

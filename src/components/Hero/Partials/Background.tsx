@@ -1,6 +1,6 @@
 import { Text } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { easing } from 'maath';
+import * as easing from 'maath/easing';
 import React, { useRef } from 'react';
 import * as THREE from 'three';
 

@@ -1,6 +1,6 @@
 import { Float } from '@react-three/drei';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { easing } from 'maath';
+import { Canvas, useFrame } from '@react-three/fiber';
+import * as easing from 'maath/easing';
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useInView } from 'react-intersection-observer';
@@ -68,22 +68,6 @@ function Rig({
   return null;
 }
 
-function FrameloopController({ inView }: { inView: boolean }) {
-  const setFrameloop = useThree((s) => s.setFrameloop);
-  const hasBeenVisible = React.useRef(false);
-
-  useEffect(() => {
-    if (inView) {
-      hasBeenVisible.current = true;
-      setFrameloop('always');
-    } else if (hasBeenVisible.current) {
-      setFrameloop('never');
-    }
-  }, [inView, setFrameloop]);
-
-  return null;
-}
-
 export default function HeroScene(): React.JSX.Element {
   const { t } = useLocale();
   const { tier } = useViewport();
@@ -142,9 +126,11 @@ export default function HeroScene(): React.JSX.Element {
           <div
             className={`h-full w-full transition-opacity duration-700 ease-out ${sceneReady ? 'opacity-100' : 'opacity-0'}`}
           >
+            {/* Frameloop as a prop: Canvas re-applies it on every render. Scroll
+                measuring off: it re-rendered the Canvas on every scroll. */}
             <Canvas
-              shadows='percentage'
-              frameloop='always'
+              frameloop={inView ? 'always' : 'demand'}
+              resize={{ scroll: false }}
               camera={{ position: [0, 0, -21], fov: 50 }}
               dpr={[0.25, 1]}
               eventPrefix='client'
@@ -155,14 +141,7 @@ export default function HeroScene(): React.JSX.Element {
                 attach='background'
                 args={[0 / 3072, 26 / 3072, 37 / 3072]}
               />
-              <FrameloopController inView={inView} />
               <Rig isMobile={isMobile} gyroRef={gyroRef} pulse={pulse} />
-              <spotLight
-                position={[20, 20, 10]}
-                penumbra={1}
-                castShadow
-                angle={0.2}
-              />
               <Suspense fallback={null}>
                 <Float
                   speed={0.8}
