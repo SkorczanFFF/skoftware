@@ -41,6 +41,7 @@ export function usePortfolioScroll(
       const last = panels.length - 1;
       const getScroll = () => track.scrollWidth - window.innerWidth;
       let current = 0;
+      const reduce = prefersReducedMotion();
 
       lastRef.current = last;
       onActive(0);
@@ -61,32 +62,38 @@ export function usePortfolioScroll(
         scrollTrigger: {
           trigger: section,
           pin: true,
-          scrub: 1,
+          scrub: reduce ? true : 1,
           end: () => `+=${getScroll()}`,
           invalidateOnRefresh: true,
         },
       });
       triggerRef.current = tween.scrollTrigger ?? null;
 
-      panels.forEach((panel) => {
-        const scrub = ([start, end]: [string, string]): Vars => ({
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: panel,
-            containerAnimation: tween,
-            start,
-            end,
-            scrub: true,
-          },
-        });
+      if (!reduce) {
+        panels.forEach((panel) => {
+          const scrub = ([start, end]: [string, string]): Vars => ({
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: tween,
+              start,
+              end,
+              scrub: true,
+            },
+          });
 
-        // `immediateRender: false` leaves the panel untouched until its
-        // trigger fires, so the resting state is set explicitly. GSAP mutates
-        // the vars it is handed, hence the copies.
-        gsap.set(panel, { ...HIDDEN });
-        gsap.fromTo(panel, { ...HIDDEN }, { ...SHOWN, ...scrub(ENTER_WINDOW) });
-        gsap.fromTo(panel, { ...SHOWN }, { ...EXIT, ...scrub(EXIT_WINDOW) });
-      });
+          // `immediateRender: false` leaves the panel untouched until its
+          // trigger fires, so the resting state is set explicitly. GSAP mutates
+          // the vars it is handed, hence the copies.
+          gsap.set(panel, { ...HIDDEN });
+          gsap.fromTo(
+            panel,
+            { ...HIDDEN },
+            { ...SHOWN, ...scrub(ENTER_WINDOW) },
+          );
+          gsap.fromTo(panel, { ...SHOWN }, { ...EXIT, ...scrub(EXIT_WINDOW) });
+        });
+      }
 
       return () => {
         triggerRef.current = null;
@@ -97,6 +104,7 @@ export function usePortfolioScroll(
 
     mm.add(`(max-width: ${BREAKPOINTS.md - 1}px)`, () => {
       onActive(null);
+      if (prefersReducedMotion()) return;
       const triggers: ScrollTrigger[] = [];
       section.querySelectorAll<HTMLElement>('.mobile-fade').forEach((el) => {
         const tw = gsap.fromTo(

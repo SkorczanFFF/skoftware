@@ -33,7 +33,7 @@ const FOREIGN_HEADINGS = [
 
 export default function Footer(): React.JSX.Element {
   const { locale, t } = useLocale();
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingRef = useRef<HTMLSpanElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const cycleRef = useRef<gsap.core.Tween | null>(null);
 
@@ -42,54 +42,67 @@ export default function Footer(): React.JSX.Element {
     if (!el) return;
 
     const baseText = t.footerHeading;
+    const mm = gsap.matchMedia();
 
-    const startCycling = () => {
-      let foreignIdx = 0;
-      let showingBase = true;
-
-      const scheduleNext = () => {
-        cycleRef.current = gsap.delayedCall(5, () => {
-          tlRef.current?.kill();
-          const tl = gsap.timeline();
-
-          if (showingBase) {
-            tl.add(scrambleReveal(el, FOREIGN_HEADINGS[foreignIdx], 1.5));
-            showingBase = false;
-          } else {
-            tl.add(scrambleReveal(el, baseText, 1.5));
-            foreignIdx = (foreignIdx + 1) % FOREIGN_HEADINGS.length;
-            showingBase = true;
-          }
-
-          tlRef.current = tl;
-          scheduleNext();
-        });
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const stop = () => {
+        tlRef.current?.kill();
+        cycleRef.current?.kill();
       };
 
-      scheduleNext();
-    };
+      const startCycling = () => {
+        let foreignIdx = 0;
+        let showingBase = true;
 
-    const playRevealAndCycle = () => {
-      tlRef.current?.kill();
-      cycleRef.current?.kill();
-      const tl = gsap.timeline();
-      tl.add(scrambleReveal(el, baseText, 1.5));
-      tl.call(startCycling);
-      tlRef.current = tl;
-    };
+        const scheduleNext = () => {
+          cycleRef.current = gsap.delayedCall(5, () => {
+            tlRef.current?.kill();
+            const tl = gsap.timeline();
 
-    const trigger = ScrollTrigger.create({
-      trigger: el,
-      start: 'top 85%',
-      onEnter: playRevealAndCycle,
-      onEnterBack: playRevealAndCycle,
+            if (showingBase) {
+              tl.add(scrambleReveal(el, FOREIGN_HEADINGS[foreignIdx], 1.5));
+              showingBase = false;
+            } else {
+              tl.add(scrambleReveal(el, baseText, 1.5));
+              foreignIdx = (foreignIdx + 1) % FOREIGN_HEADINGS.length;
+              showingBase = true;
+            }
+
+            tlRef.current = tl;
+            scheduleNext();
+          });
+        };
+
+        scheduleNext();
+      };
+
+      const playRevealAndCycle = () => {
+        stop();
+        const tl = gsap.timeline();
+        tl.add(scrambleReveal(el, baseText, 1.5));
+        tl.call(startCycling);
+        tlRef.current = tl;
+      };
+
+      // Mid-scramble the heading holds random glyphs.
+      const reset = () => {
+        stop();
+        el.textContent = baseText;
+      };
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 85%',
+        onEnter: playRevealAndCycle,
+        onEnterBack: playRevealAndCycle,
+        onLeaveBack: reset,
+      });
+
+      // The tweens start from scroll callbacks, outside the context's reach.
+      return reset;
     });
 
-    return () => {
-      trigger.kill();
-      tlRef.current?.kill();
-      cycleRef.current?.kill();
-    };
+    return () => mm.revert();
   }, [t.footerHeading]);
 
   return (
@@ -104,10 +117,26 @@ export default function Footer(): React.JSX.Element {
         <div className='mx-auto flex max-w-7xl flex-col gap-16 px-[22px] sm:px-8 py-24 md:flex-row md:justify-between md:gap-24 md:px-12'>
           <div className='md:w-3/5'>
             <h2
-              ref={headingRef}
-              className={`font-unica mb-12 ${locale === 'pl' ? 'text-5xl sm:text-6xl' : 'text-6xl'} font-extrabold tracking-tighter text-deep-blue md:text-7xl lg:text-8xl mt-2 break-words`}
+              className={`font-unica mb-12 grid grid-cols-[minmax(0,1fr)] ${locale === 'pl' ? 'text-5xl sm:text-6xl' : 'text-6xl'} font-extrabold tracking-tighter text-deep-blue md:text-7xl lg:text-8xl mt-2 break-words`}
             >
-              {t.footerHeading}
+              <span className='sr-only'>{t.footerHeading}</span>
+              {/* Every variant sizes the shared cell from a pseudo-element, so
+                  the cycle never changes the height or adds text to the DOM. */}
+              {[t.footerHeading, ...FOREIGN_HEADINGS].map((text) => (
+                <span
+                  key={text}
+                  data-text={text}
+                  aria-hidden='true'
+                  className='invisible col-start-1 row-start-1 before:content-[attr(data-text)] motion-reduce:hidden'
+                />
+              ))}
+              <span
+                ref={headingRef}
+                aria-hidden='true'
+                className='col-start-1 row-start-1'
+              >
+                {t.footerHeading}
+              </span>
             </h2>
 
             <p className='mb-8 max-w-md text-lg font-light leading-tight text-deep-blue/70 md:text-xl'>
