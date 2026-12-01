@@ -222,8 +222,9 @@ export function useRouteTransition(
       if (click.samePage) {
         // An in-page anchor only moves the hash and never reaches the router.
         // A link to the page itself does, and re-renders it in place — not a
-        // change of view, so it gets neither the curtain nor the blink.
-        if (!click.hash) stayPut = true;
+        // change of view, so it gets neither the curtain nor the blink. From a
+        // URL with a hash, Next treats even that as a hash change: no event.
+        if (!click.hash && !Router.asPath.includes('#')) stayPut = true;
         return;
       }
 

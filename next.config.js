@@ -3,6 +3,9 @@ const nextConfig = {
   transpilePackages: ['three', 'gsap'],
   reactStrictMode: true,
 
+  // Inlined into server and client alike, so hydration sees the HTML's year.
+  env: { BUILD_YEAR: String(new Date().getFullYear()) },
+
   // Locale lives in the URL: `/` serves PL, `/en/*` serves EN. Detection is
   // off on purpose — predictable URLs for crawlers, no surprise redirects.
   i18n: {

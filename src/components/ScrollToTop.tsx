@@ -7,16 +7,10 @@ export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById('home');
-    if (!hero) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(!entry.isIntersecting),
-      { threshold: 0.1 },
-    );
-
-    observer.observe(hero);
-    return () => observer.disconnect();
+    const update = () => setVisible(window.scrollY > window.innerHeight);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, []);
 
   const scrollToTop = useCallback(() => {
@@ -25,6 +19,7 @@ export default function ScrollToTop() {
 
   return (
     <div
+      inert={!visible}
       className={`fixed bottom-6 right-6 z-50 rounded-sm backdrop-blur-[10px] p-1 transition-all duration-300 ${
         visible
           ? 'translate-y-0 opacity-100'
