@@ -29,6 +29,16 @@ export const CONTACT_PHONE = '+48668366648';
 /** The same number as people read it. */
 export const CONTACT_PHONE_DISPLAY = '+48 668 366 648';
 
+/**
+ * Legal prose carries placeholders so this file stays the only place the
+ * domain, e-mail and NIP are spelled out.
+ */
+export const fillSiteFacts = (text: string) =>
+  text
+    .replaceAll('{domain}', SITE_DOMAIN)
+    .replaceAll('{email}', CONTACT_EMAIL)
+    .replaceAll('{vatId}', VAT_NUMBER);
+
 export const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mskorus/' },
   { label: 'GitHub', href: 'https://github.com/SkorczanFFF' },

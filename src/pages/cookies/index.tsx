@@ -2,26 +2,14 @@ import Link from 'next/link';
 import React from 'react';
 
 import { CookieIcon } from '@/lib/shared/Icons';
-import {
-  COMPANY_NAME,
-  CONTACT_EMAIL,
-  SITE_DOMAIN,
-  VAT_NUMBER,
-} from '@/lib/site';
+import { fillSiteFacts, SITE_DOMAIN } from '@/lib/site';
 
 import { COOKIE_DAYS, showCookiePreferences } from '@/components/CookieConsent';
 import Layout from '@/components/layout/Layout';
+import { LegalSection, StyledText } from '@/components/Legal';
 import Seo from '@/components/Seo';
 
 import { useLocale } from '@/locale/LocaleContext';
-
-// Legal prose carries placeholders so `@/lib/site` stays the only place the
-// domain, e-mail and NIP are spelled out.
-const fill = (text: string) =>
-  text
-    .replace('{domain}', SITE_DOMAIN)
-    .replace('{email}', CONTACT_EMAIL)
-    .replace('{vatId}', VAT_NUMBER);
 
 export default function CookiesPage() {
   const { t } = useLocale();
@@ -82,20 +70,20 @@ export default function CookiesPage() {
           </div>
 
           <p className='mb-12 text-base leading-relaxed text-primary-blue/70'>
-            <StyledText text={fill(t.cookiePolicyIntro)} />
+            <StyledText text={fillSiteFacts(t.cookiePolicyIntro)} />
           </p>
 
-          <Section title={t.cookiePolicyWhatAreCookiesTitle}>
+          <LegalSection title={t.cookiePolicyWhatAreCookiesTitle}>
             <p>{t.cookiePolicyWhatAreCookies}</p>
-          </Section>
+          </LegalSection>
 
-          <Section title={t.cookiePolicyControllerTitle}>
+          <LegalSection title={t.cookiePolicyControllerTitle}>
             <p>
-              <StyledText text={fill(t.cookiePolicyController)} />
+              <StyledText text={fillSiteFacts(t.cookiePolicyController)} />
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title={t.cookiePolicyCookiesWeUseTitle}>
+          <LegalSection title={t.cookiePolicyCookiesWeUseTitle}>
             <p className='mb-6'>{t.cookiePolicyCookiesWeUseIntro}</p>
             <div className='overflow-x-auto rounded-[3px] border-2 border-raspberry/20'>
               <table className='w-full min-w-[640px] text-left text-sm'>
@@ -156,13 +144,13 @@ export default function CookiesPage() {
                 </tbody>
               </table>
             </div>
-          </Section>
+          </LegalSection>
 
-          <Section title={t.cookiePolicyLegalBasisTitle}>
+          <LegalSection title={t.cookiePolicyLegalBasisTitle}>
             <p>{t.cookiePolicyLegalBasis}</p>
-          </Section>
+          </LegalSection>
 
-          <Section title={t.cookiePolicyManageTitle}>
+          <LegalSection title={t.cookiePolicyManageTitle}>
             <p className='mb-4'>{t.cookiePolicyManage}</p>
             <button
               type='button'
@@ -173,29 +161,29 @@ export default function CookiesPage() {
               {t.cookiePolicyResetButton}
             </button>
             <p>{t.cookiePolicyManageBrowser}</p>
-          </Section>
+          </LegalSection>
 
-          <Section title={t.cookiePolicyThirdPartyTitle}>
+          <LegalSection title={t.cookiePolicyThirdPartyTitle}>
             <p>{t.cookiePolicyThirdParty}</p>
-          </Section>
+          </LegalSection>
 
-          <Section title={t.cookiePolicyRightsTitle}>
+          <LegalSection title={t.cookiePolicyRightsTitle}>
             <p className='mb-4'>{t.cookiePolicyRightsIntro}</p>
             <ul className='mb-4 list-inside list-disc space-y-2 pl-2 text-primary-blue/70'>
               {rights.map((right) => (
                 <li key={right}>{right}</li>
               ))}
             </ul>
-            <p>{fill(t.cookiePolicyRightsOutro)}</p>
-          </Section>
+            <p>{fillSiteFacts(t.cookiePolicyRightsOutro)}</p>
+          </LegalSection>
 
-          <Section title={t.cookiePolicyTransfersTitle}>
+          <LegalSection title={t.cookiePolicyTransfersTitle}>
             <p>{t.cookiePolicyTransfers}</p>
-          </Section>
+          </LegalSection>
 
-          <Section title={t.cookiePolicyChangesTitle}>
+          <LegalSection title={t.cookiePolicyChangesTitle}>
             <p>{t.cookiePolicyChanges}</p>
-          </Section>
+          </LegalSection>
 
           <div className='mt-16 border-t-2 border-primary-blue/10 pt-8'>
             <Link
@@ -208,37 +196,5 @@ export default function CookiesPage() {
         </section>
       </main>
     </Layout>
-  );
-}
-
-/** Sets the company name in the display face wherever the prose mentions it. */
-function StyledText({ text }: { text: string }) {
-  const idx = text.indexOf(COMPANY_NAME);
-  if (idx === -1) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, idx)}
-      <span className='font-unica font-bold'>{COMPANY_NAME}</span>
-      {text.slice(idx + COMPANY_NAME.length)}
-    </>
-  );
-}
-
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className='mb-10'>
-      <h2 className='font-unica mb-4 text-2xl font-bold tracking-tight text-primary-blue'>
-        {title}
-      </h2>
-      <div className='space-y-3 text-base leading-relaxed text-primary-blue/70'>
-        {children}
-      </div>
-    </div>
   );
 }
