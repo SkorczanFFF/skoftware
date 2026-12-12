@@ -1,0 +1,20 @@
+Copyright (c) 2023-2026 SKOFTWARE Maciej Skorus. All rights reserved.
+
+This repository and all of its contents, including source code, design, text,
+images, documents and other assets, are proprietary. They are made public for
+viewing only.
+
+No license is granted. You may not copy, modify, merge, publish, distribute,
+sublicense, sell or otherwise use any part of this repository, in whole or in
+part, without prior written permission from the copyright holder. The only
+exception is the limited use that the GitHub Terms of Service allow other
+GitHub users, such as viewing and forking this repository on GitHub.
+
+Third-party material is not covered by this notice:
+
+- npm dependencies keep the licenses of their authors;
+- the fonts in public/fonts are licensed under the SIL Open Font License 1.1
+  (see public/fonts/OFL.txt);
+- names, logos and screenshots of third-party products belong to their owners.
+
+Permission requests: https://www.skoftware.pl

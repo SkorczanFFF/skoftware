@@ -261,3 +261,9 @@ node scripts/generate-cv-pdf.mjs
 ```
 
 Renders `/cv`, `/en/cv`, `/cv/ats` and `/en/cv/ats` with Puppeteer and overwrites the four PDFs in `public/`.
+
+---
+
+## License
+
+All rights reserved. The source is public for viewing only and may not be reused without permission; see [LICENSE](LICENSE). The fonts in `public/fonts` are under the [SIL Open Font License 1.1](public/fonts/OFL.txt).
