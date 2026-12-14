@@ -60,21 +60,3 @@ export type LegalStrings = {
   cookiePolicyLastUpdated: string;
   cookiePolicyBackHome: string;
 };
-
-/**
- * An app's privacy policy page (`/privacy/<app>`). Kept out of the dictionary,
- * like case study bodies: only its own page needs it.
- */
-export type PrivacyPolicy = {
-  title: string;
-  /** For search results and link previews. */
-  description: string;
-  lastUpdated: string;
-  intro: string;
-  sections: {
-    title: string;
-    body: string[];
-    list?: string[];
-    links?: { label: string; href: string }[];
-  }[];
-};

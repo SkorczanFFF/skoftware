@@ -42,7 +42,7 @@ export const caseStudies: CaseStudyEntry[] = [
     slug: 'yawa-volumetric-clouds',
     title: 'Yet Another Weather App: a sky computed from the forecast',
     summary:
-      'The background of a weather app shows the sky as it really is over the chosen place: the clouds are built from the forecast numbers, not from a ready-made animation. A custom 3D cloud engine that runs smoothly on an ordinary phone too.',
+      'The background of a weather app shows the sky as it really is over the chosen place: the clouds are built from the forecast numbers, not from a ready-made animation. A custom 3D cloud engine that runs smoothly on an ordinary phone too, and now also on every new tab, in a browser extension built on the same scene.',
     kind: 'personal',
     year: '2022–2026',
     role: 'Author: concept, 3D graphics, weather model, interface',
@@ -55,7 +55,7 @@ export const caseStudies: CaseStudyEntry[] = [
     },
     links: {
       live: 'https://www.yet-another-weather-app.skoftware.pl/',
-      git: 'https://github.com/SkorczanFFF/YetAnotherWeatherApp/',
+      git: 'https://github.com/SkorczanFFF/AnotherWeather/',
     },
     projectId: 1,
     serviceSlug: '3d-webgl',

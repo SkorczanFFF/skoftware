@@ -7,7 +7,6 @@ import type { MarketingStrings } from './marketing';
 
 export type { Locale } from './common';
 export * from './entries';
-export type { PrivacyPolicy } from './legal';
 
 /**
  * The full user-facing string contract. Flat by design — composed from

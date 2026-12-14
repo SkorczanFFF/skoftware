@@ -42,7 +42,7 @@ export const caseStudies: CaseStudyEntry[] = [
     slug: 'yawa-volumetric-clouds',
     title: 'Yet Another Weather App: niebo policzone z prognozy pogody',
     summary:
-      'Tło aplikacji pogodowej pokazuje niebo takie, jakie jest w wybranym miejscu: chmury powstają z liczb z prognozy, a nie z gotowej animacji. Własny silnik chmur 3D, który działa płynnie także na zwykłym telefonie.',
+      'Tło aplikacji pogodowej pokazuje niebo takie, jakie jest w wybranym miejscu: chmury powstają z liczb z prognozy, a nie z gotowej animacji. Własny silnik chmur 3D, który działa płynnie także na zwykłym telefonie, a dziś również na każdej nowej karcie, w rozszerzeniu przeglądarki zbudowanym na tej samej scenie.',
     kind: 'personal',
     year: '2022–2026',
     role: 'Autor: koncepcja, grafika 3D, model pogody, interfejs',
@@ -55,7 +55,7 @@ export const caseStudies: CaseStudyEntry[] = [
     },
     links: {
       live: 'https://www.yet-another-weather-app.skoftware.pl/',
-      git: 'https://github.com/SkorczanFFF/YetAnotherWeatherApp/',
+      git: 'https://github.com/SkorczanFFF/AnotherWeather/',
     },
     projectId: 1,
     serviceSlug: '3d-webgl',

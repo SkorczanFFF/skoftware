@@ -35,9 +35,9 @@ export const projects: ProjectEntry[] = [
     technos:
       'React • React Three Fiber/Three.js • TypeScript • Sass • Open-Meteo API',
     description:
-      'Kolejna aplikacja pogodowa, ale ta jest zgoła inna. Tło aplikacji to trójwymiarowa scena z wolumetrycznymi chmurami, symulująca pogodę w czasie rzeczywistym na podstawie danych z Open-Meteo. Prognoza pogody jest wyświetlana dla wybranego miasta przez mapę, geolokalizację lub wpisaną nazwę.',
+      'Kolejna aplikacja pogodowa, ale ta jest zgoła inna. Tło aplikacji to trójwymiarowa scena z wolumetrycznymi chmurami, symulująca pogodę w czasie rzeczywistym na podstawie danych z Open-Meteo. Prognoza pogody jest wyświetlana dla wybranego miasta przez mapę, geolokalizację lub wpisaną nazwę. To samo niebo działa też na każdej nowej karcie w rozszerzeniu przeglądarki Not Another Weather Tab: oba produkty dzielą jedną scenę 3D w jednym monorepo.',
     live: 'https://www.yet-another-weather-app.skoftware.pl/',
-    git: 'https://github.com/SkorczanFFF/YetAnotherWeatherApp/',
+    git: 'https://github.com/SkorczanFFF/AnotherWeather/',
   },
   {
     id: 4,

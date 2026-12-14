@@ -30,6 +30,13 @@ const nextConfig = {
         destination: '/case-studies/bolones-autodrive-rewrite',
         permanent: true,
       },
+      // The weather extension's privacy policy is a page of the weather app now,
+      // under both names the extension has had.
+      ...['yet-another-weather-tab', 'not-another-weather-tab'].map((name) => ({
+        source: `/privacy/${name}`,
+        destination: 'https://yet-another-weather-app.vercel.app/privacy/',
+        permanent: false,
+      })),
     ];
   },
 
