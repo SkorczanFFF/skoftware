@@ -33,11 +33,11 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     approach: [
       {
         type: 'p',
-        text: 'Dodawanie dokumentu podzieliłem na trzy kroki, które użytkownik widzi jeden po drugim. Najpierw zdjęcie: osobny program w Pythonie szuka na nim kartki, wycina ją z tła i prostuje tak, jakby była zeskanowana. Potem odczyt: AI wypełnia rodzaj dokumentu, wystawcę, kwotę i daty. Na końcu sprawdzenie: każde pole wypełnione przez AI jest oznaczone, można je poprawić, a nic nie zapisuje się bez kliknięcia „Zapisz”.',
+        text: 'Dodawanie dokumentu podzieliłem na trzy kroki, które użytkownik widzi jeden po drugim. Najpierw zdjęcie: osobny program szuka na nim kartki, wycina ją z tła i prostuje tak, jakby była zeskanowana. Potem odczyt: AI wypełnia rodzaj dokumentu, wystawcę, kwotę i daty. Na końcu sprawdzenie: każde pole wypełnione przez AI jest oznaczone, można je poprawić, a nic nie zapisuje się bez kliknięcia „Zapisz”.',
       },
       {
         type: 'p',
-        text: 'Aplikacja działa w chmurze Amazona (AWS) w modelu, w którym płaci się za faktyczne użycie, a nie za serwer włączony przez całą dobę. Cała konfiguracja chmury jest zapisana w kodzie, więc da się ją odtworzyć od zera jednym poleceniem. Każda zmiana trafia najpierw na wersję testową, a na produkcję dopiero po moim zatwierdzeniu.',
+        text: 'Aplikacja działa w chmurze Amazona (AWS) w modelu, w którym płaci się za faktyczne użycie, a nie za serwer włączony przez całą dobę. Cała konfiguracja chmury jest zapisana w kodzie, więc da się ją odtworzyć od zera jednym poleceniem. Każda zmiana trafia najpierw na wersję testową, a do użytkowników dopiero po moim zatwierdzeniu.',
       },
       {
         type: 'image',
@@ -54,7 +54,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
         type: 'list',
         items: [
           'Prostowanie zdjęć: program szuka kartki na kilka sposobów (po jasności, po bieli papieru i po krawędziach) i wybiera najwyraźniejszy wynik, więc radzi sobie na drewnianym stole, na obrusie w kropki czy w kratkę i przy świetle z boku. Oryginał zostaje obok, a użytkownik wybiera, którą wersję zachować.',
-          'Odczyt przez AI: model Amazon Nova zwraca dane w ściśle określonej formie, a aplikacja sprawdza je regułami danego rodzaju dokumentu. Paragon nie dostanie terminu płatności, a podkategoria spoza listy przepada. Odczyt trwa kilka sekund.',
+          'Odczyt przez AI: sztuczna inteligencja Amazona (model Nova) zwraca dane zawsze w tym samym układzie pól, a aplikacja sprawdza je zasadami danego rodzaju dokumentu. Paragon nie dostanie terminu płatności, a podkategoria spoza listy przepada. Odczyt trwa kilka sekund.',
           'Koszty pod kontrolą: każde konto ma 100 odczytów AI miesięcznie i 500 MB na pliki, a cała aplikacja ma wspólny limit odczytów, którego nie przekroczy. Pliki starsze niż 90 dni przechodzą do tańszego magazynu, za mniej więcej jedną piątą ceny, i dalej otwierają się od razu.',
           'Prywatność: zdjęcie jest zmniejszane jeszcze w telefonie, co przy okazji usuwa zapisaną w nim lokalizację. Pliki leżą w prywatnym, zaszyfrowanym magazynie, a link do pliku działa 5 minut i tylko dla właściciela konta. Konto można usunąć razem ze wszystkimi dokumentami.',
           'Porządek jak w segregatorze: dokumenty są pogrupowane według miesięcy jak przekładki, każdy rodzaj ma swój kolor i ikonę, a termin nazywa się tak jak na dokumencie: „zapłać do” na fakturze, „gwarancja do” na karcie gwarancyjnej, „ważna do” na polisie. Ten sam plik dodany drugi raz, nawet z innego urządzenia, zostanie rozpoznany.',
@@ -293,47 +293,47 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     facts: [
       {
         value: '255',
-        label: 'testów automatycznych uruchamianych przy każdej zmianie',
+        label:
+          'automatycznych testów, które przy każdej zmianie sprawdzają, czy wszystko działa',
       },
       {
         value: '175',
         label: 'wież miasta na horyzoncie, ustawionych przez program',
       },
       {
-        value: '−29%',
-        label: 'poleceń rysowania na klatkę dzięki cieniom tylko wokół auta',
+        value: '3',
+        label: 'tryby gry obok swobodnej jazdy: Dodge, Crash i Overtake',
       },
     ],
     problem: [
       {
         type: 'p',
-        text: 'Bolones Autodrive to animowana scena w stylu synthwave: Bolones jedzie nocą między palmami i górami ku pasiastemu słońcu. Wszystko da się przemalować na żywo z panelu kolorów, jak w kolorowance, a obok swobodnej jazdy są trzy tryby gry. Na drodze jeżdżą auta z czasów PRL, uproszczone na potrzeby gry: Ramses (dostawczy Żuk), Kredens (Fiat 125p) i Polakito (Fiat 126p). W Dodge lawiruje się między autami jadącymi z naprzeciwka, a każde minięte to punkt. W Crash w auta wjeżdża się celowo: im większa kraksa, tym więcej punktów. W Overtake wyprzedza się wolne auta jadące w tę samą stronę, zjeżdżając na przeciwny pas, i każde wyprzedzone to punkt. Bolones, palmy i skały powstały w 3ds Max, a auta z ruchu są budowane w kodzie na podstawie rysunków technicznych.',
+        text: 'Bolones Autodrive to animowana scena w neonowym stylu lat 80., zwanym synthwave. Bolones jedzie nocą między palmami i górami ku pasiastemu słońcu. Wszystko da się przemalować na żywo z panelu kolorów, jak w kolorowance, a obok swobodnej jazdy są trzy tryby gry. Na drodze jeżdżą auta z czasów PRL, uproszczone na potrzeby gry: Ramses (dostawczy Żuk), Kredens (Fiat 125p) i Polakito (Fiat 126p). W Dodge lawiruje się między autami jadącymi z naprzeciwka, a każde minięte to punkt. W Crash w auta wjeżdża się celowo: im większa kraksa, tym więcej punktów. W Overtake wyprzedza się wolne auta jadące w tę samą stronę, zjeżdżając na przeciwny pas, i każde wyprzedzone to punkt. Bolones, palmy i skały wymodelowałem w programie 3ds Max, a auta z ruchu buduje kod na podstawie rysunków technicznych.',
       },
       {
         type: 'p',
-        text: 'Pierwsza wersja powstała w 2024 roku na bibliotekach, które od tamtej pory mocno się zmieniły. Chciałem rozwinąć projekt o krajobraz tworzony przez program, losowe palety barw i obsługę dotyku, a mini-grę dopracować tak, żeby miała to samo tempo na każdym monitorze, niezależnie od tego, jak szybko odświeża obraz.',
+        text: 'Pierwsza wersja powstała w 2024 roku na narzędziach programistycznych, które od tamtej pory mocno się zmieniły. Chciałem rozwinąć projekt o krajobraz tworzony przez program, losowe palety barw i obsługę dotyku, a mini-grę dopracować tak, żeby miała to samo tempo na każdym monitorze, niezależnie od tego, jak szybko odświeża obraz.',
       },
     ],
     approach: [
       {
         type: 'p',
-        text: 'Zamiast łatać stary kod, przeniosłem projekt na nowoczesne narzędzia (Vite i aktualny Three.js) i zbudowałem go od nowa na nowym szkielecie. Pierwsza wersja posłużyła za wzór: zachowałem ją w historii projektu, zrobiłem zrzuty ekranu do porównań i w siedmiu etapach odtworzyłem wszystkie jej funkcje, a dopiero potem dokładałem nowe.',
+        text: 'Zamiast łatać stary kod, przeniosłem projekt na aktualne narzędzia i zbudowałem go od nowa, na nowym szkielecie. Pierwsza wersja posłużyła za wzór: zachowałem ją w historii projektu, zrobiłem zrzuty ekranu do porównań i w siedmiu etapach odtworzyłem wszystkie jej funkcje, a dopiero potem dokładałem nowe.',
       },
       {
         type: 'p',
-        text: 'Nowy szkielet opiera się na kilku prostych zasadach. Cała scena chodzi na jednym zegarze, więc animacja i sterowanie mają to samo tempo na każdym ekranie, a po powrocie do karty przeglądarki nic nie przeskakuje. Gra przechodzi przez jasno określone etapy: menu, wybór trybu, swobodna jazda, odliczanie, rozgrywka, koniec. Kolory, ustawienia rozgrywki i teksty są w jednym pliku konfiguracji, a pasek ładowania pokazuje prawdziwy postęp wczytywania.',
+        text: 'Nowy szkielet opiera się na kilku prostych zasadach. Cała scena chodzi na jednym zegarze, więc animacja i sterowanie mają to samo tempo na każdym ekranie, a po powrocie do karty przeglądarki nic nie przeskakuje. Gra przechodzi przez jasno określone etapy: menu, wybór trybu, swobodna jazda, odliczanie, rozgrywka, koniec. Kolory, ustawienia rozgrywki i teksty są w jednym pliku ustawień, a pasek ładowania pokazuje prawdziwy postęp wczytywania.',
       },
     ],
     solution: [
       {
         type: 'list',
         items: [
-          'Krajobraz tworzony przez program: wzgórza powstają z matematycznego szumu i układają się w grzbiety, wyrastają przed autem i zapadają się za nim jak na taśmociągu. Pasmo gór rozstępuje się przed słońcem, robiąc miejsce na drogę, a na horyzoncie stoi miasto ze 175 wież we własnej mgle.',
-          'Kolorowanka na żywo: panel kolorów buduje się sam z listy elementów sceny. Losowanie tworzy paletę z klasycznych zestawień barw (kolory dopełniające, triada, kolory sąsiednie) i pilnuje, żeby linie zawsze odcinały się od wypełnienia. Nowe kolory przechodzą płynnie w ciągu sekundy, a napisy na ekranie i panel przejmują odcień sceny.',
-          'Charakterystyczna siatka linii: kontury mają stałą grubość w świecie gry i wygaszają się na drobnych elementach, więc palmy w oddali nie zlewają się w plamę. Słońce i siatkę podłoża rysuje na bieżąco karta graficzna zamiast gotowych obrazków, a poświata obejmuje tylko wybrane elementy.',
-          'Modele z 3ds Max wczytują się w komplecie, tak jak zostały wymodelowane, a koła są ustawiane na środku osi, więc obracają się równo.',
-          'Tryby gry: obszar kolizji jest dopasowany do rozmiaru każdego modelu, a ruch na drodze pojawia się i znika płynnie, bez przycięć.',
-          'Kraksy na fizyce: zderzenia liczy silnik fizyki Rapier, karoserie się wgniatają, części odpadają, a wrakiem można jechać dalej, aż zgaśnie silnik. Po kraksie kamera przeskakuje między autami, żeby obejrzeć zniszczenia.',
+          'Krajobraz tworzony przez program: wzgórza są losowe, ale układają się w grzbiety, wyrastają przed autem i zapadają się za nim jak na taśmociągu. Pasmo gór rozstępuje się przed słońcem, robiąc miejsce na drogę, a na horyzoncie stoi miasto ze 175 wież we własnej mgle.',
+          'Kolorowanka na żywo: panel kolorów buduje się sam z listy elementów sceny. Losowanie tworzy paletę według klasycznych zasad doboru barw i pilnuje, żeby linie zawsze odcinały się od wypełnienia. Nowe kolory przechodzą płynnie w ciągu sekundy, a napisy na ekranie i panel przejmują odcień sceny.',
+          'Charakterystyczne neonowe linie: zachowują się jak prawdziwy drut, w oddali robią się cieńsze, a na drobnych elementach bledną, więc dalekie palmy nie zlewają się w plamę. Słońce i siatkę na ziemi karta graficzna rysuje na bieżąco, zamiast wczytywać gotowe obrazki, a poświata obejmuje tylko wybrane elementy.',
+          'Tryby gry: każde auto ma strefę zderzenia dopasowaną do swojego rozmiaru, a ruch na drodze pojawia się i znika płynnie, bez przycięć.',
+          'Kraksy jak prawdziwe: zderzenia liczy symulacja fizyki, karoserie się wgniatają, części odpadają, a wrakiem można jechać dalej, aż zgaśnie silnik. Po kraksie kamera przeskakuje między autami, żeby obejrzeć zniszczenia.',
           'Telefon i tablet: kamerę obraca się palcem i przybliża dwoma, scenę przemalowuje się z panelu bocznego, w swobodnej jeździe i w grach sterują przyciski na ekranie, a gry włączają się poziomo, na pełnym ekranie. W pionowym kadrze widok jest poszerzony, a kamera przesuwa się bokiem za autem.',
         ],
       },
@@ -341,23 +341,23 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     outcome: [
       {
         type: 'p',
-        text: 'Nowa wersja ma 255 testów automatycznych, które przy każdej zmianie w kodzie sprawdzają działanie i budowanie projektu. Cienie ograniczone do otoczenia auta zmniejszyły liczbę trójkątów w klatce o 18 procent, a poleceń rysowania o 29 procent. Z projektu zniknęło około 1,9 MB zbędnych plików, w tym obrazki słońca i siatki, które teraz rysuje karta graficzna.',
+        text: 'Nowa wersja ma 255 automatycznych testów, które przy każdej zmianie w kodzie sprawdzają, czy wszystko działa. Cienie liczone tylko wokół auta, a nie w całym krajobrazie, odciążyły kartę graficzną: w każdej klatce animacji rysuje ona o 18 procent mniej trójkątów (z nich składa się każdy model 3D) i dostaje o 29 procent mniej osobnych zleceń rysowania. Z projektu zniknęło około 1,9 MB zbędnych plików, w tym obrazki słońca i siatki, które karta graficzna rysuje teraz sama.',
       },
     ],
     lessons: [
-      'Jeden zegar i jedno miejsce na ustawienia upraszczają cały projekt: wszystko dzieje się w tym samym rytmie, a zmiana koloru czy parametru gry to jedna linijka w konfiguracji.',
+      'Jeden zegar i jedno miejsce na ustawienia upraszczają cały projekt: wszystko dzieje się w tym samym rytmie, a zmiana koloru czy parametru gry to jedna linijka w pliku ustawień.',
       'Gdy aktualizacja i tak dotyka każdego pliku, zbudowanie projektu od nowa na nowym szkielecie bywa szybsze niż poprawki w miejscu. Warunek: stara wersja zostaje jako wzór, ze zrzutami ekranu do porównań.',
     ],
   },
   'capcam-head-tracking': {
     facts: [
       {
-        value: '200 Hz',
-        label: 'czyli do 200 odczytów pozycji głowy na sekundę',
+        value: '200',
+        label: 'odczytów pozycji głowy na sekundę w najszybszym trybie',
       },
       {
         value: '12',
-        label: 'sposobów zamocowania telefonu opisanych jednym modelem',
+        label: 'sposobów zamocowania telefonu, obsłużonych jedną prostą regułą',
       },
       { value: '4', label: 'gry, w których działanie zostało potwierdzone' },
     ],
@@ -382,7 +382,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       },
       {
         type: 'p',
-        text: 'Różne sposoby zamocowania opisałem jednym prostym modelem: w którą stronę patrzy ekran i która krawędź telefonu jest na górze. Z tych dwóch informacji wychodzi 12 możliwych ustawień. W aplikacji zostały trzy gotowe do wyboru, przełącznik „telefon obrócony o 180°” i ustawienie własne.',
+        text: 'Różne sposoby zamocowania obsłużyłem jedną prostą regułą: w którą stronę patrzy ekran i która krawędź telefonu jest na górze. Z tych dwóch informacji wychodzi 12 możliwych ustawień. W aplikacji zostały trzy gotowe do wyboru, przełącznik „telefon obrócony o 180°” i ustawienie własne.',
       },
       {
         type: 'image',
@@ -413,8 +413,8 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       },
     ],
     lessons: [
-      'Android traktuje żądaną częstotliwość czujników jako sugestię, więc aplikacja musi sobie radzić z odczytami, które przychodzą szybciej albo nierówno.',
-      'Dobrze dobrany model (12 zamocowań z dwóch prostych informacji) zastępuje listę wyjątków, która rosłaby z każdym nowym sposobem noszenia telefonu.',
+      'Android nie gwarantuje, że czujniki zgłoszą ruch tyle razy na sekundę, ile chce aplikacja, więc musi ona sobie radzić z odczytami, które przychodzą szybciej albo nierówno.',
+      'Dobrze dobrana reguła (12 zamocowań z dwóch prostych informacji) zastępuje listę wyjątków, która rosłaby z każdym nowym sposobem noszenia telefonu.',
     ],
   },
   'derdum-wyplatum-google-calendar': {
@@ -445,7 +445,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     approach: [
       {
         type: 'p',
-        text: 'Kalendarz Google jest jedyną bazą danych: aplikacja czyta z niego grafik i zapisuje zmiany prosto do niego. Po każdym zapisie pobiera miesiąc od nowa, więc zawsze pokazuje to samo co Kalendarz Google. Bez internetu korzysta z ostatniej zapisanej kopii, a po powrocie do aplikacji odświeża dane starsze niż 2 minuty.',
+        text: 'Kalendarz Google jest jedynym miejscem, w którym zapisane są dane: aplikacja czyta z niego grafik i zapisuje zmiany prosto do niego. Po każdym zapisie pobiera miesiąc od nowa, więc zawsze pokazuje to samo co Kalendarz Google. Bez internetu korzysta z ostatniej zapisanej kopii, a po powrocie do aplikacji odświeża dane starsze niż 2 minuty.',
       },
       {
         type: 'p',
@@ -472,7 +472,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     ],
     lessons: [
       'Okienko logowania Google otwiera się tylko po kliknięciu, więc każda droga odnowienia dostępu musi kończyć się przyciskiem, a nie wyskakującym okienkiem.',
-      'Zewnętrzna usługa jako jedyne źródło danych upraszcza aplikację, pod warunkiem że po każdym zapisie dane są pobierane od nowa.',
+      'Usługa innej firmy jako jedyne miejsce na dane upraszcza aplikację, pod warunkiem że aplikacja po każdym zapisie pobiera dane od nowa.',
     ],
   },
 };

@@ -34,11 +34,11 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     approach: [
       {
         type: 'p',
-        text: 'I split adding a document into three steps the user sees one after another. First the photo: a separate Python program finds the sheet on it, cuts it out of the background and straightens it as if it had been scanned. Then the reading: AI fills in the document type, the issuer, the amount and the dates. Last, the check: every field AI filled in is marked and can be corrected, and nothing is saved until you click “Save”.',
+        text: 'I split adding a document into three steps the user sees one after another. First the photo: a separate program finds the sheet on it, cuts it out of the background and straightens it as if it had been scanned. Then the reading: AI fills in the document type, the issuer, the amount and the dates. Last, the check: every field AI filled in is marked and can be corrected, and nothing is saved until you click “Save”.',
       },
       {
         type: 'p',
-        text: 'The app runs in Amazon’s cloud (AWS) on a pay-for-what-you-use model, not on a server switched on around the clock. The whole cloud setup is written as code, so it can be rebuilt from scratch with one command. Every change goes to a test version first and reaches production only after I approve it.',
+        text: 'The app runs in Amazon’s cloud (AWS) on a pay-for-what-you-use model, not on a server switched on around the clock. The whole cloud setup is written as code, so it can be rebuilt from scratch with one command. Every change goes to a test version first and reaches users only after I approve it.',
       },
       {
         type: 'image',
@@ -55,7 +55,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
         type: 'list',
         items: [
           'Straightening photos: the program looks for the sheet in several ways (by brightness, by the whiteness of paper and by its edges) and picks the clearest result, so it copes with a wooden table, a dotted or checked tablecloth and light from one side. The original stays alongside, and the user chooses which version to keep.',
-          'Reading with AI: the Amazon Nova model returns the data in a strictly defined form, and the app checks it against the rules of that document type. A receipt never gets a payment deadline, and a subcategory outside the list is dropped. A reading takes a few seconds.',
+          'Reading with AI: Amazon’s AI (the Nova model) always returns the data in the same set of fields, and the app checks it against the rules of that document type. A receipt never gets a payment deadline, and a subcategory outside the list is dropped. A reading takes a few seconds.',
           'Costs under control: each account has 100 AI readings a month and 500 MB for files, and the whole app has a shared reading limit it cannot exceed. Files older than 90 days move to cheaper storage at about a fifth of the price and still open at once.',
           'Privacy: the photo is shrunk on the phone before it is sent, which also removes the location stored in it. Files sit in private, encrypted storage, and a link to a file works for 5 minutes and only for the account’s owner. An account can be deleted together with all its documents.',
           'Order, as in a binder: documents are grouped by month like dividers, each type has its own colour and icon, and the deadline is named the way the document puts it: “pay by” on an invoice, “warranty until” on a warranty card, “valid until” on a policy. The same file added a second time, even from another device, is recognised.',
@@ -292,46 +292,49 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
   },
   'bolones-autodrive-rewrite': {
     facts: [
-      { value: '255', label: 'automated tests run on every change' },
+      {
+        value: '255',
+        label:
+          'automated tests that check everything still works after every change',
+      },
       {
         value: '175',
         label: 'towers of the city on the horizon, placed by code',
       },
       {
-        value: '−29%',
-        label: 'draw commands per frame with shadows only around the car',
+        value: '3',
+        label: 'game modes besides free ride: Dodge, Crash and Overtake',
       },
     ],
     problem: [
       {
         type: 'p',
-        text: 'Bolones Autodrive is an animated synthwave scene: the Bolones drives at night between palms and mountains towards a striped sun. Everything can be repainted live from a colour panel, like a colouring book, and besides free ride there are three game modes. The road is shared with communist-era cars, simplified for the game: Ramses (an FSC Żuk van), Kredens (a Fiat 125p) and Polakito (a Fiat 126p). In Dodge you weave through oncoming traffic, scoring a point for every car you pass. In Crash you hit the cars on purpose: the bigger the wreck, the more points. In Overtake you pass the slow cars going your way through the oncoming lane, a point each. The Bolones, the palms and the rocks were modelled in 3ds Max, and the traffic is built in code from technical drawings.',
+        text: 'Bolones Autodrive is an animated scene in the neon 80s style known as synthwave. The Bolones drives at night between palms and mountains towards a striped sun. Everything can be repainted live from a colour panel, like a colouring book, and besides free ride there are three game modes. The road is shared with communist-era cars, simplified for the game: Ramses (an FSC Żuk van), Kredens (a Fiat 125p) and Polakito (a Fiat 126p). In Dodge you weave through oncoming traffic, scoring a point for every car you pass. In Crash you hit the cars on purpose: the bigger the wreck, the more points. In Overtake you pass the slow cars going your way through the oncoming lane, a point each. I modelled the Bolones, the palms and the rocks in the 3ds Max program, and the traffic is built by code from technical drawings.',
       },
       {
         type: 'p',
-        text: 'The first version was made in 2024 on libraries that have changed a lot since. I wanted to extend the project with a landscape drawn by code, random colour palettes and touch support, and to polish the mini-game so it runs at the same pace on every monitor, however fast it refreshes.',
+        text: 'The first version was made in 2024 on programming tools that have changed a lot since. I wanted to extend the project with a landscape drawn by code, random colour palettes and touch support, and to polish the mini-game so it runs at the same pace on every monitor, however fast it refreshes.',
       },
     ],
     approach: [
       {
         type: 'p',
-        text: 'Rather than patch the old code, I moved the project to modern tools (Vite and the current Three.js) and rebuilt it from scratch on a new skeleton. The first version served as the model: I kept it in the project’s history, took screenshots to compare against and recreated all its features in seven stages before adding new ones.',
+        text: 'Rather than patch the old code, I moved the project to current tools and rebuilt it from scratch on a new skeleton. The first version served as the model: I kept it in the project’s history, took screenshots to compare against and recreated all its features in seven stages before adding new ones.',
       },
       {
         type: 'p',
-        text: 'The new skeleton rests on a few simple rules. The whole scene runs on one clock, so animation and steering keep the same pace on every screen, and nothing jumps when you come back to the browser tab. The game moves through clearly defined stages: menu, mode select, free ride, countdown, play, game over. Colours, gameplay settings and texts live in one configuration file, and the loading bar shows the real progress of loading.',
+        text: 'The new skeleton rests on a few simple rules. The whole scene runs on one clock, so animation and steering keep the same pace on every screen, and nothing jumps when you come back to the browser tab. The game moves through clearly defined stages: menu, mode select, free ride, countdown, play, game over. Colours, gameplay settings and texts live in one settings file, and the loading bar shows the real progress of loading.',
       },
     ],
     solution: [
       {
         type: 'list',
         items: [
-          'A landscape drawn by code: hills grow out of mathematical noise and form ridges, rising ahead of the car and sinking behind it like a conveyor belt. The mountain range parts in front of the sun to make room for the road, and on the horizon stands a city of 175 towers in its own mist.',
-          'A live colouring book: the colour panel builds itself from the list of scene elements. Shuffling creates a palette from classic colour combinations (complementary, triad, analogous) and makes sure lines always stand out from the fill. New colours fade in over a second, and the on-screen display and the panel take on the scene’s hue.',
-          'The signature wireframe: outlines keep a constant thickness in the game world and fade out on small details, so distant palms do not blur into a smudge. The sun and the ground grid are drawn live by the graphics card instead of from ready-made images, and the glow covers only selected elements.',
-          'Models from 3ds Max load complete, exactly as they were modelled, and the wheels are centred on their axle, so they turn evenly.',
-          'Game modes: the collision area fits the size of each model, and traffic appears and disappears smoothly, without stutters.',
-          'Crashes with physics: the Rapier physics engine works out the collisions, bodywork dents, parts come off, and the wreck can be driven on until its engine stalls. After a crash the camera jumps from car to car to look at the damage.',
+          'A landscape drawn by code: the hills are random but form ridges, rising ahead of the car and sinking behind it like a conveyor belt. The mountain range parts in front of the sun to make room for the road, and on the horizon stands a city of 175 towers in its own mist.',
+          'A live colouring book: the colour panel builds itself from the list of scene elements. Shuffling creates a palette by the classic rules of colour harmony and makes sure lines always stand out from the fill. New colours fade in over a second, and the on-screen display and the panel take on the scene’s hue.',
+          'The signature neon lines: they behave like real wire, getting thinner in the distance and fading on small details, so distant palms do not blur into a smudge. The graphics card draws the sun and the grid on the ground live instead of loading ready-made images, and the glow covers only selected elements.',
+          'Game modes: every car has a collision zone matched to its size, and traffic appears and disappears smoothly, without stutters.',
+          'Crashes like real ones: a physics simulation works out the collisions, bodywork dents, parts come off, and the wreck can be driven on until its engine stalls. After a crash the camera jumps from car to car to look at the damage.',
           'Phone and tablet: one finger turns the camera and two zoom, the side panel repaints the scene, on-screen buttons steer in free ride and in the games, and the games switch to landscape, full screen. In portrait the view is widened and the camera slides sideways behind the car.',
         ],
       },
@@ -339,23 +342,23 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     outcome: [
       {
         type: 'p',
-        text: 'The new version has 255 automated tests that check how the project works and builds on every change to the code. Shadows limited to the car’s surroundings cut the triangles per frame by 18 percent and the draw commands by 29 percent. About 1.9 MB of unneeded files left the project, including the images of the sun and the grid, which the graphics card now draws.',
+        text: 'The new version has 255 automated tests that check everything still works after every change to the code. Shadows worked out only around the car, not across the whole landscape, took load off the graphics card: in every frame of the animation it draws 18 percent fewer triangles (every 3D model is made of them) and gets 29 percent fewer separate drawing requests. About 1.9 MB of unneeded files left the project, including the images of the sun and the grid, which the graphics card now draws itself.',
       },
     ],
     lessons: [
-      'One clock and one place for settings simplify the whole project: everything happens to the same rhythm, and changing a colour or a game parameter is one line in the configuration.',
+      'One clock and one place for settings simplify the whole project: everything happens to the same rhythm, and changing a colour or a game parameter is one line in the settings file.',
       'When an upgrade touches every file anyway, rebuilding the project on a new skeleton can be quicker than fixing it in place. The condition: the old version stays as the model, with screenshots to compare against.',
     ],
   },
   'capcam-head-tracking': {
     facts: [
       {
-        value: '200 Hz',
-        label: 'that is, up to 200 head-position readings a second',
+        value: '200',
+        label: 'head-position readings a second in the fastest mode',
       },
       {
         value: '12',
-        label: 'ways of mounting the phone described by one model',
+        label: 'ways of mounting the phone, handled by one simple rule',
       },
       { value: '4', label: 'games where it is confirmed to work' },
     ],
@@ -380,7 +383,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       },
       {
         type: 'p',
-        text: 'I described the different mountings with one simple model: which way the screen faces and which edge of the phone is on top. Those two facts give 12 possible setups. The app offers three ready presets, a “phone turned 180°” switch and a custom setup.',
+        text: 'I handled the different mountings with one simple rule: which way the screen faces and which edge of the phone is on top. Those two facts give 12 possible setups. The app offers three ready presets, a “phone turned 180°” switch and a custom setup.',
       },
       {
         type: 'image',
@@ -411,8 +414,8 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       },
     ],
     lessons: [
-      'Android treats the requested sensor rate as a suggestion, so the app has to cope with readings that come faster or unevenly.',
-      'A well-chosen model (12 mountings from two simple facts) replaces a list of special cases that would grow with every new way of wearing the phone.',
+      'Android does not promise that the sensors report as many times a second as the app asks, so the app has to cope with readings that come faster or unevenly.',
+      'A well-chosen rule (12 mountings from two simple facts) replaces a list of special cases that would grow with every new way of wearing the phone.',
     ],
   },
   'derdum-wyplatum-google-calendar': {
@@ -437,7 +440,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     approach: [
       {
         type: 'p',
-        text: 'Google Calendar is the only database: the app reads the roster from it and writes changes straight back to it. After every save it fetches the month again, so it always shows the same as Google Calendar. Offline it uses the last saved copy, and on returning to the app it refreshes data older than 2 minutes.',
+        text: 'Google Calendar is the only place the data is kept: the app reads the roster from it and writes changes straight back to it. After every save it fetches the month again, so it always shows the same as Google Calendar. Offline it uses the last saved copy, and on returning to the app it refreshes data older than 2 minutes.',
       },
       {
         type: 'p',
@@ -464,7 +467,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     ],
     lessons: [
       'The Google sign-in window opens only after a click, so every path to renewing access has to end in a button, not a pop-up.',
-      'An external service as the only source of data keeps the app simple, as long as the data is fetched again after every save.',
+      'Another company’s service as the only place for the data keeps the app simple, as long as the app fetches the data again after every save.',
     ],
   },
 };

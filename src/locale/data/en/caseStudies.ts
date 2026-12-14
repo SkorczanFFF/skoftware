@@ -75,7 +75,7 @@ export const caseStudies: CaseStudyEntry[] = [
     title:
       'Bolones Autodrive: the evolution of an interactive 3D colouring book',
     summary:
-      'An 80s-style scene: the Bolones, a low-poly FSO Polonez, drives through the night towards the setting sun, and the colours of the whole world change live, like in a colouring book. How a project from 2024 got new foundations, a landscape drawn by code and three game modes that play at the same pace on every screen, phones included.',
+      'An 80s-style scene: the Bolones, an FSO Polonez in angular low-poly 3D, drives through the night towards the setting sun, and the colours of the whole world change live, like in a colouring book. How a project from 2024 got new foundations, a landscape drawn by code and three game modes that play at the same pace on every screen, phones included.',
     kind: 'personal',
     year: '2024–2026',
     role: 'Author: 3D models, code, interface, deployment',

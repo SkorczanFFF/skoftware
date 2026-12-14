@@ -74,7 +74,7 @@ export const caseStudies: CaseStudyEntry[] = [
     slug: 'bolones-autodrive-rewrite',
     title: 'Bolones Autodrive: ewolucja interaktywnej kolorowanki 3D',
     summary:
-      'Scena w klimacie lat 80.: Bolones, czyli FSO Polonez w wersji low poly, jedzie nocą ku zachodzącemu słońcu, a kolory całego świata zmieniają się na żywo jak w kolorowance. Jak projekt z 2024 roku dostał nowe fundamenty, krajobraz tworzony przez program i trzy tryby gry o tym samym tempie na każdym ekranie, także na telefonie.',
+      'Scena w klimacie lat 80.: Bolones, czyli FSO Polonez w kanciastej grafice 3D (low poly), jedzie nocą ku zachodzącemu słońcu, a kolory całego świata zmieniają się na żywo jak w kolorowance. Jak projekt z 2024 roku dostał nowe fundamenty, krajobraz tworzony przez program i trzy tryby gry o tym samym tempie na każdym ekranie, także na telefonie.',
     kind: 'personal',
     year: '2024–2026',
     role: 'Autor: modele 3D, kod, interfejs, wdrożenie',
