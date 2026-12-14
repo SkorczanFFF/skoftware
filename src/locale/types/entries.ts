@@ -27,6 +27,8 @@ export type ProjectEntry = {
   git: string;
   /** Overrides `portfolioLiveDemo` for the live link label (e.g. Chrome Web Store). */
   liveLabel?: string;
+  /** Portfolio only: replaces `live` with several labelled links; one without `href` is hidden. */
+  liveLinks?: { href?: string; label: string }[];
   /** Whether to hide this project from the portfolio section. */
   resumeOnly?: boolean;
 };

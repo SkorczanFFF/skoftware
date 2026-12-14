@@ -39,7 +39,7 @@ export const caseStudies: CaseStudyEntry[] = [
     serviceSlug: 'integracja-ai',
   },
   {
-    slug: 'yawa-volumetric-clouds',
+    slug: 'anotherweather',
     title: 'AnotherWeather: niebo policzone z prognozy pogody',
     summary:
       'AnotherWeather: niebo takie, jakie jest nad danym miejscem, z chmurami liczonymi z prognozy przez własny silnik 3D, który działa płynnie także na zwykłym telefonie. Strona Yet Another Weather App pokazuje je za pełną prognozą, rozszerzenie Not Another Weather Tab na każdej nowej karcie, z wyszukiwarką i skróconą prognozą.',
@@ -50,8 +50,10 @@ export const caseStudies: CaseStudyEntry[] = [
       'React',
       'TypeScript',
       'Three.js',
+      'React Three Fiber',
       'GLSL',
       'Sass',
+      'Vite',
       'Chrome Extension API',
       'Open-Meteo',
     ],

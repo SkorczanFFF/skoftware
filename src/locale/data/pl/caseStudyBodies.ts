@@ -75,21 +75,22 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       'Demo zbudowane z tych samych elementów co prawdziwa aplikacja mówi więcej niż zrzuty ekranu i nie trzeba w nim niczego udawać.',
     ],
   },
-  'yawa-volumetric-clouds': {
+  anotherweather: {
     facts: [
+      {
+        value: '28',
+        label:
+          'rodzajów pogody, które aplikacja rozpoznaje, od bezchmurnego nieba po burzę z gradem',
+      },
       {
         value: '4 032',
         label:
-          'godzin prawdziwej pogody z 42 miejsc, użytych do sprawdzenia zachmurzenia',
+          'godziny prawdziwej pogody z 42 miejsc, na których sprawdziłem, czy chmury zgadzają się z prognozą',
       },
       {
-        value: '1/4',
+        value: '5',
         label:
-          'punktów obrazu chmur liczonych w każdej klatce, resztę uzupełniają poprzednie',
-      },
-      {
-        value: '4',
-        label: 'poziomy jakości, od mocnego komputera po słaby telefon',
+          'poziomów jakości, od mocnego komputera po słaby telefon, a na każdym to samo niebo',
       },
     ],
     problem: [
@@ -99,47 +100,192 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       },
       {
         type: 'p',
-        text: 'Wyzwania były dwa. Realistyczne chmury 3D mocno obciążają sprzęt, a gotowe rozwiązania, które przetestowałem, albo wyglądały płasko, albo nie nadążały na telefonach. Do tego prognoza to suche liczby: procent zachmurzenia na kilku wysokościach, wilgotność, energia burzowa, wiatr. Trzeba je było przełożyć na wygląd nieba tak, żeby obraz zgadzał się z opisem pogody obok.',
+        text: 'Wyzwania były dwa. Realistyczne chmury 3D mocno obciążają sprzęt, a gotowe rozwiązania, które przetestowałem, albo wyglądały płasko, albo nie nadążały na telefonach. Do tego prognoza to suche liczby, które nie zawsze się zgadzają: opis potrafi mówić o deszczu, gdy zmierzony opad wynosi zero. Trzeba je było przełożyć na niebo, które zgadza się z opisem obok.',
+      },
+      {
+        type: 'p',
+        text: 'W 2026 roku to samo niebo dostało drugi dom: rozszerzenie Chrome, które pokazuje je na każdej nowej karcie. Niebo musiało więc stać się klockiem, z którego korzystają dwie aplikacje.',
       },
     ],
     approach: [
+      { type: 'h3', text: 'Jedno niebo, dwie aplikacje' },
       {
         type: 'p',
-        text: 'Napisałem własny silnik chmur, wzorowany na technice znanej z gry Horizon Zero Dawn. Dla każdego punktu ekranu program wysyła w niebo promień i sprawdza, ile chmury napotyka po drodze i jak przechodzi przez nią światło słońca. Dzięki temu chmury mają objętość, prześwitują na brzegach, a przy pełnym zachmurzeniu niebo jest szare, a nie czarne.',
+        text: 'AnotherWeather to jeden projekt z dwiema aplikacjami zbudowanymi ze wspólnych części. Niebo jest napisane raz i działa tak samo w obu:',
       },
-      {
-        type: 'p',
-        text: 'Żeby to działało na telefonie, w każdej klatce liczony jest tylko co czwarty punkt obrazu chmur, a resztę uzupełniają poprzednie klatki. Promień robi duże kroki przez puste powietrze i drobne dopiero w chmurze. Aplikacja wybiera jeden z czterech poziomów jakości i sama schodzi niżej, gdy urządzenie przestaje nadążać.',
-      },
-      {
-        type: 'p',
-        text: 'Liczby z prognozy (darmowe dane z Open-Meteo) przechodzą przez moduł, który zamienia je na kształt nieba. Z temperatury i punktu rosy liczy, na jakiej wysokości zaczynają się chmury, z energii burzowej, jak wysoko urosną, a z wiatru na różnych wysokościach, w którą stronę i jak szybko płyną.',
-      },
-    ],
-    solution: [
       {
         type: 'list',
         items: [
-          'Zachmurzenie, które się zgadza: sprawdziłem prognozy z 4 032 godzin w 42 miejscach i dopasowałem obraz tak, żeby „80 procent zachmurzenia” zakrywało 80 procent nieba. Do tego reguła, że żadna warstwa chmur nie może być gęstsza niż zachmurzenie ogółem, więc „przeważnie bezchmurnie” nigdy nie pokazuje nieba zasnutego chmurami.',
-          'Rodzaje chmur: płaskie warstwy, kłębiaste cumulusy i burzowe cumulonimbusy mają własne kształty, a światło słońca przenika je i rozprasza się w nich jak w prawdziwych chmurach.',
-          'Chmury płyną z wiatrem: niskie z wiatrem z wysokości około półtora kilometra, a wysokie, pierzaste z wiatrem z około dziewięciu kilometrów.',
-          'Cztery poziomy jakości: na komputerze chmury są liczone dokładniej i w lepszej rozdzielczości, na słabszym telefonie prościej, a na najsłabszych urządzeniach scena przechodzi w płaską warstwę chmur.',
-          'Porządek w kodzie: silnik chmur jest podzielony na niezależne części (kształt, światło, składanie klatek), a wspólne ustawienia mają jedno źródło dla całej aplikacji, więc kolejne zmiany nie rozjeżdżają się między częściami.',
+          'Yet Another Weather App: strona z pełną prognozą (teraz, najbliższe 24 godziny i tydzień), wyszukiwarką miast, mapą i lokalizacją telefonu.',
+          'Not Another Weather Tab: rozszerzenie Chrome z tym samym niebem na każdej nowej karcie, z wyszukiwarką na pierwszym miejscu, pogodą teraz i krótką prognozą.',
+          'Wspólne części: dane pogodowe (pobieranie, wyszukiwanie miejsc, opisy w 33 językach), niebo 3D i wspólny wygląd (szklane panele, przyciski, ustawienia).',
+        ],
+      },
+      { type: 'h3', text: 'Co aplikacja pobiera' },
+      {
+        type: 'p',
+        text: 'Dla każdego miejsca aplikacja wysyła jedno zapytanie do Open-Meteo, darmowego serwisu pogodowego, który nie wymaga konta. Co 15 minut po cichu odświeża prognozę w tle. Pobiera:',
+      },
+      {
+        type: 'list',
+        items: [
+          'pogodę teraz: temperaturę i odczuwalną, wiatr i porywy, wilgotność, ciśnienie, widzialność, UV, deszcz lub śnieg oraz zachmurzenie niskie, średnie i wysokie;',
+          'to, czego potrzebują chmury: jak bardzo jest pochmurno na dziewięciu wysokościach do około 10 km, ile energii na burze ma powietrze, ile słońca dociera do ziemi i jak wieje wiatr wysoko w górze;',
+          'prognozę na najbliższe godziny, kwadranse („Deszcz za 25 minut”) i tydzień.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Miasto można wpisać z nazwy, wskazać na mapie albo wziąć z lokalizacji urządzenia, zaokrąglonej do około kilometra, zanim opuści przeglądarkę. Przy pierwszej wizycie aplikacja o nic nie prosi: pokazuje miasto ze strefy czasowej komputera.',
+      },
+      { type: 'h3', text: 'Od liczb do nieba' },
+      {
+        type: 'p',
+        text: 'Nie ma gotowych scen w rodzaju „słoneczny poranek” czy „deszczowy wieczór”. Wszystko wynika z liczb: jak wysoko jest słońce, jaka część nieba jest zachmurzona, jak daleko widać. Gdy prognoza się zmienia, niebo zmienia się płynnie przez około sekundę.',
+      },
+      {
+        type: 'p',
+        text: 'Chmury są trójwymiarowe i rysuje je mój własny silnik, wzorowany na technice z gry Horizon Zero Dawn. Dla każdego punktu ekranu program zagląda w niebo i sprawdza, ile jest tam chmury i ile światła przez nią przechodzi. Dlatego chmury mają objętość i jasne brzegi, a przy pełnym zachmurzeniu niebo jest szare, a nie czarne.',
+      },
+    ],
+    solution: [
+      { type: 'h3', text: 'Co aplikacja wylicza' },
+      {
+        type: 'list',
+        items: [
+          'Gdzie zaczynają się chmury: z tego, jak wilgotne jest powietrze przy ziemi. We mgle schodzą do samej ziemi.',
+          'Jak wysoko rosną: z energii na burze w prognozie. Bez przelotnych opadów ani burzy zostają zwykłymi kłębiastymi chmurami i nigdy nie stają się burzowymi wieżami.',
+          'Na jakiej wysokości jest każda warstwa: chmury niskie, średnie i wysokie trafiają tam, gdzie umieszcza je prognoza.',
+          'Jak są gęste: z tego, jak gruba jest warstwa, a w dzień także z tego, ile słońca naprawdę dociera do ziemi. Gruba warstwa jest ciemna od spodu, cienka przepuszcza słońce.',
+          'Jak płyną: niskie z wiatrem z wysokości około 1,5 km, wysokie z wiatrem z około 9 km, przyspieszone jak w filmie poklatkowym.',
+          'Światło: słońce i księżyc są tam, gdzie naprawdę, a księżyc w swojej prawdziwej fazie. Jasność dnia wynika z wysokości słońca, a nie z zegara, więc pochmurny wieczór ciemnieje szybciej niż bezchmurny, a kolory zachodu pojawiają się dopiero, gdy słońce jest naprawdę nisko.',
+        ],
+      },
+      { type: 'h3', text: 'Żeby niebo zgadzało się z prognozą' },
+      {
+        type: 'list',
+        items: [
+          '60 % zachmurzenia zakrywa 60 % nieba: zmierzyłem, jak rysują się chmury, i dostroiłem je tak, żeby procent się zgadzał.',
+          'Żadna warstwa chmur nie może zakrywać więcej nieba niż wszystkie chmury razem. Nad Skandynawią jeden z modeli pogody podaje sprzeczne liczby, np. pełną niską warstwę przy niebie opisanym jako przeważnie bezchmurne. Tę zasadę sprawdziłem na 4 032 prawdziwych godzinach z 42 miejsc.',
+          'Deszcz zawsze pada z chmury: gdy prognoza mówi, że pada, nad głową jest dość chmur.',
+          'Gdy opis mówi, że pada, a zmierzony opad wynosi zero, scena pokazuje opad typowy dla opisu, i odwrotnie.',
+          'Deszcz i śnieg są liczone na godzinę, więc ulewa wygląda tak mocno, jak jest naprawdę.',
+          'Mgła to widzialność poniżej kilometra: niebo rozmywa się w szarości.',
+          'Tekst jest czytelny na każdym niebie: aplikacja patrzy na obraz za każdą częścią strony i dobiera ciemne albo jasne litery.',
+        ],
+      },
+      { type: 'h3', text: 'Wszystkie rodzaje pogody' },
+      {
+        type: 'p',
+        text: 'Aplikacja rozpoznaje wszystkie 28 rodzajów pogody z prognozy, każdy z opisem w 33 językach i własnym wyglądem:',
+      },
+      {
+        type: 'list',
+        items: [
+          'bezchmurnie, przeważnie bezchmurnie, częściowe zachmurzenie i pochmurno;',
+          'mgła i mgła osadzająca szadź;',
+          'mżawka i marznąca mżawka;',
+          'deszcz, od słabego po silny, i marznący deszcz;',
+          'śnieg, od słabego po silny, i śnieg ziarnisty;',
+          'przelotne opady deszczu i śniegu;',
+          'burza, także z gradem.',
+        ],
+      },
+      { type: 'h3', text: 'Chmury na trzech wysokościach' },
+      {
+        type: 'list',
+        items: [
+          'Niskie: płaska szara warstwa jak w ponury jesienny dzień; kłębiaste chmury pięknej pogody, które rosną, gdy powietrze jest niestabilne; i tylko w burzy chmura burzowa do 12 km wysokości, z płaskim wierzchołkiem jak kowadło.',
+          'Średnie: warstwa drobnych chmurek albo cienki welon nad niskimi chmurami.',
+          'Wysokie: cienkie, pierzaste smugi wzdłuż wiatru, a gdy zakryją niebo, mleczny welon.',
+        ],
+      },
+      { type: 'h3', text: 'Deszcz, śnieg i reszta' },
+      {
+        type: 'list',
+        items: [
+          'Deszcz, mżawka, marznący deszcz, śnieg, deszcz ze śniegiem, śnieg ziarnisty i grad, każdy wygląda i spada po swojemu. Przelotne opady przychodzą falami, a wiatr pochyla deszcz.',
+          'Błyskawice w burzy, które rozświetlają chmury wokół.',
+          'Mgła i zamglenie, zależnie od tego, jak daleko widać.',
+          'Szron na szybie, gdy jest mróz, wchodzący od krawędzi tym głębiej, im zimniej.',
+          'Pył diamentowy: kryształki lodu migoczące w powietrzu w bardzo mroźne, pogodne dni.',
+          'Promienie słońca przez prześwity w chmurach, poświata wokół słońca, a nocą gwiazdy i księżyc.',
+        ],
+      },
+      { type: 'h3', text: 'Panel testowy' },
+      {
+        type: 'p',
+        text: 'Ukryty panel pozwala ustawić dowolną pogodę ręcznie i zobaczyć, co aplikacja z niej wylicza: 26 gotowych pogód (od bezchmurnego nieba po zamieć i burzę gradową), godzinę i datę, chmury, wiatr, deszcz i śnieg, temperaturę i widzialność. Na nim sprawdziłem każdą zasadę opisaną wyżej.',
+      },
+      { type: 'h3', text: 'Płynnie na każdym urządzeniu' },
+      {
+        type: 'list',
+        items: [
+          'W każdej klatce od nowa rysowana jest tylko jedna czwarta obrazu chmur, resztę dają poprzednie klatki.',
+          'Pięć poziomów jakości: aplikacja zaczyna od właściwego dla urządzenia i sama schodzi niżej, gdy urządzenie przestaje nadążać. Na każdym poziomie widać to samo niebo, tylko mniej lub bardziej ostre.',
+          'Gdy system prosi o ograniczenie ruchu, niebo stoi w miejscu i odświeża się raz na minutę.',
+          'W rozszerzeniu najpierw ładuje się wyszukiwarka, a niebo po niej, a karta zostawiona w tle po 5 minutach zwalnia komputer.',
         ],
       },
     ],
     outcome: [
       {
         type: 'p',
-        text: 'Tło aplikacji pokazuje niebo policzone z tej samej prognozy, którą widzi użytkownik, i działa płynnie od mocnego komputera po zwykły telefon, bez płatnego dostępu do danych. Pogodę można sprawdzić dla miasta wskazanego na mapie, wpisanego z nazwy albo z lokalizacji telefonu. Po podziale silnika na części obraz wyszedł identyczny jak wcześniej, co sprawdziłem automatycznie na 20 000 losowych ustawieniach, a aplikacja zmniejszyła się o 197 kB.',
+        text: 'Obie aplikacje pokazują niebo policzone z tej samej prognozy, którą czyta użytkownik, od mocnego komputera po zwykły telefon, na darmowych danych i bez własnego serwera. Pogodę można sprawdzić dla miasta wpisanego z nazwy, punktu na mapie albo lokalizacji urządzenia, w 33 językach.',
       },
       {
         type: 'p',
-        text: 'Od 2026 roku to samo niebo działa też w Not Another Weather Tab, rozszerzeniu przeglądarki na nową kartę, budowanym z tego samego monorepo.',
+        text: 'Od grudnia 2026 roku to samo niebo działa też w Not Another Weather Tab; rozszerzenie wkrótce trafi do Chrome Web Store. Tak wyglądało jednego dnia, 14 grudnia 2026 roku, z prawdziwą pogodą w każdym z miejsc:',
+      },
+      {
+        type: 'gallery',
+        images: [
+          {
+            src: '/case-studies/anotherweather/tab-pl-1.jpg',
+            width: 1280,
+            height: 800,
+            alt: 'Not Another Weather Tab nad Arushą: różowe chmury o zachodzie, pogoda, wyszukiwarka i najbliższe godziny',
+            caption:
+              'Arusha z niebem ustawionym na zachód słońca: chmury podświetlone od dołu na różowo, cienkie smugi wysoko i blady księżyc.',
+          },
+          {
+            src: '/case-studies/anotherweather/tab-pl-2.jpg',
+            width: 1280,
+            height: 800,
+            alt: 'Not Another Weather Tab nad Gaborone w dzień, z promieniami słońca przez chmury',
+            caption:
+              'Gaborone w dzień: promienie słońca przez prześwity między chmurami.',
+          },
+          {
+            src: '/case-studies/anotherweather/tab-pl-3.jpg',
+            width: 1280,
+            height: 800,
+            alt: 'Not Another Weather Tab w Geilo: śnieg pada z szarego nieba, szron na krawędziach szyby',
+            caption:
+              'Geilo, −7 °C i śnieg: płatki pod szarym niebem i szron wchodzący na szybę od krawędzi.',
+          },
+          {
+            src: '/case-studies/anotherweather/tab-pl-4.jpg',
+            width: 1280,
+            height: 800,
+            alt: 'Not Another Weather Tab w Asheville: skośny deszcz i prognoza na tydzień',
+            caption:
+              'Asheville w deszczu: skośne krople i prognoza przełączona na tydzień.',
+          },
+          {
+            src: '/case-studies/anotherweather/tab-pl-5.jpg',
+            width: 1280,
+            height: 800,
+            alt: 'Not Another Weather Tab w Harbinie nocą: gwiazdy, księżyc, gruby szron i otwarte ustawienia nieba',
+            caption:
+              'Harbin nocą, −17 °C i bezchmurne niebo: gwiazdy, księżyc w swojej fazie, gruby szron na szybie i otwarte ustawienia nieba.',
+          },
+        ],
       },
     ],
     lessons: [
-      'Najpierw zmierzyć, potem zmieniać: zasada zachmurzenia weszła dopiero po sprawdzeniu tysięcy prawdziwych godzin, a nie na podstawie jednego zrzutu ekranu.',
+      'Najpierw zmierzyć, potem zmieniać: zasada dotycząca chmur weszła dopiero po sprawdzeniu tysięcy prawdziwych godzin, a nie na podstawie jednego zrzutu ekranu.',
+      'Prognoza potrafi przeczyć sama sobie. Raz rozstrzygnąć, która liczba wygrywa, i trzymać się tego wszędzie, jest tak samo ważne jak dobra grafika.',
       'Efektowna grafika 3D w przeglądarce działa też na telefonie, jeśli od początku zakłada się, że różne urządzenia dostaną różną jakość.',
     ],
   },

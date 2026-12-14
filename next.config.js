@@ -30,6 +30,11 @@ const nextConfig = {
         destination: '/case-studies/bolones-autodrive-rewrite',
         permanent: true,
       },
+      {
+        source: '/case-studies/yawa-volumetric-clouds',
+        destination: '/case-studies/anotherweather',
+        permanent: true,
+      },
       // The weather extension's privacy policy is a page of the weather app now,
       // under both names the extension has had.
       ...['yet-another-weather-tab', 'not-another-weather-tab'].map((name) => ({

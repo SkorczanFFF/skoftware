@@ -42,6 +42,13 @@ export const projects: ProjectEntry[] = [
     cvDescription:
       'Weather apps are a dime a dozen, but this one is built differently. The background is a 3D scene with volumetric clouds that simulates the weather in real time from Open-Meteo data. The forecast is shown for a city selected via map, geolocation or entered city name. The same sky also runs on every new tab in Not Another Weather Tab, a browser extension: both share one 3D scene in a single monorepo.',
     live: 'https://www.yet-another-weather-app.skoftware.pl/',
+    liveLinks: [
+      {
+        href: 'https://www.yet-another-weather-app.skoftware.pl/',
+        label: 'app',
+      },
+      { label: 'tab' },
+    ],
     git: 'https://github.com/SkorczanFFF/AnotherWeather/',
   },
   {

@@ -216,7 +216,7 @@ next-sitemap.config.js             # Sitemap with pl/en alternates, /cv excluded
 | Slug                              | Topic                                                                      | Linked from                            |
 | --------------------------------- | -------------------------------------------------------------------------- | -------------------------------------- |
 | `segregator-documents-ai`         | Documents from a photo: straightened with OpenCV, read by AI, on AWS       | Portfolio (Segregator), AI service     |
-| `yawa-volumetric-clouds`          | Volumetric clouds from the forecast, raymarched in GLSL                    | Portfolio (AnotherWeather), 3D service |
+| `anotherweather`                  | A sky computed from the forecast, in a web app and a Chrome extension      | Portfolio (AnotherWeather), 3D service |
 | `bolones-autodrive-rewrite`       | An interactive 3D colouring book evolving from plain JS and HTML into Vite | Portfolio (Bolones)                    |
 | `capcam-head-tracking`            | Android phone as a head tracker over UDP to opentrack                      | Mobile service                         |
 | `derdum-wyplatum-google-calendar` | Google Calendar as a serverless database (draft, not built)                | —                                      |

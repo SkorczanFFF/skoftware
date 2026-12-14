@@ -76,21 +76,22 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       'A demo built from the same parts as the real app says more than screenshots, and nothing in it has to be faked.',
     ],
   },
-  'yawa-volumetric-clouds': {
+  anotherweather: {
     facts: [
+      {
+        value: '28',
+        label:
+          'kinds of weather the app recognises, from a clear sky to a thunderstorm with hail',
+      },
       {
         value: '4 032',
         label:
-          'hours of real weather from 42 places, used to check the cloud cover',
+          'hours of real weather from 42 places, used to check that the clouds match the forecast',
       },
       {
-        value: '1/4',
+        value: '5',
         label:
-          'of the cloud image computed in each frame, the rest filled in from earlier ones',
-      },
-      {
-        value: '4',
-        label: 'quality tiers, from a powerful computer to a weak phone',
+          'quality levels, from a powerful computer to a weak phone, each showing the same sky',
       },
     ],
     problem: [
@@ -100,47 +101,192 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       },
       {
         type: 'p',
-        text: 'There were two challenges. Realistic 3D clouds are heavy on hardware, and the ready-made options I tested either looked flat or could not keep up on phones. On top of that, a forecast is dry numbers: cloud cover in percent at several heights, humidity, storm energy, wind. They had to be turned into the look of the sky so that the picture matches the weather description next to it.',
+        text: 'There were two challenges. Realistic 3D clouds are heavy on hardware, and the ready-made options I tested either looked flat or could not keep up on phones. On top of that, a forecast is dry numbers, and they do not always agree: the description can say it rains while the measured rainfall is zero. They had to be turned into a sky that matches the description next to it.',
+      },
+      {
+        type: 'p',
+        text: 'In 2026 the same sky got a second home: a Chrome extension that shows it on every new tab. So the sky had to become a building block that two apps share.',
       },
     ],
     approach: [
+      { type: 'h3', text: 'One sky, two apps' },
       {
         type: 'p',
-        text: 'I wrote my own cloud engine, modelled on a technique known from the game Horizon Zero Dawn. For every point on the screen the program sends a ray into the sky and checks how much cloud it meets on the way and how sunlight passes through it. That gives the clouds volume, lets light through at their edges and keeps an overcast sky grey rather than black.',
+        text: 'AnotherWeather is one project with two apps built from shared parts. The sky is written once and works the same in both:',
       },
-      {
-        type: 'p',
-        text: 'To make it work on a phone, only every fourth point of the cloud image is computed in each frame, and earlier frames fill in the rest. The ray takes big steps through empty air and small ones only inside a cloud. The app picks one of four quality tiers and drops a tier by itself when the device cannot keep up.',
-      },
-      {
-        type: 'p',
-        text: 'The forecast numbers (free data from Open-Meteo) go through a module that turns them into the shape of the sky. From temperature and dew point it works out the height where clouds begin, from storm energy how tall they grow, and from the wind at different heights which way and how fast they drift.',
-      },
-    ],
-    solution: [
       {
         type: 'list',
         items: [
-          'Cloud cover that adds up: I checked forecasts from 4 032 hours in 42 places and tuned the picture so that “80 percent cloud cover” covers 80 percent of the sky. On top of that, a rule that no cloud layer may be thicker than the total cover, so “mainly clear” never shows a sky covered in cloud.',
-          'Types of cloud: flat layers, puffy cumulus and stormy cumulonimbus have shapes of their own, and sunlight passes through and scatters inside them as in real clouds.',
-          'Clouds drift with the wind: low ones with the wind at about one and a half kilometres up, high, wispy ones with the wind at about nine kilometres.',
-          'Four quality tiers: on a computer the clouds are computed in more detail and at a higher resolution, on a weaker phone more simply, and on the weakest devices the scene turns into a flat layer of cloud.',
-          'Tidy code: the cloud engine is split into independent parts (shape, light, assembling frames), and shared settings come from one source for the whole app, so later changes do not drift apart between the parts.',
+          'Yet Another Weather App: a website with the full forecast (now, the next 24 hours and the week), city search, a map and the phone’s location.',
+          'Not Another Weather Tab: a Chrome extension with the same sky on every new tab, a search box first, the weather now and a short forecast.',
+          'Shared parts: the weather data (downloading it, finding places, descriptions in 33 languages), the 3D sky and a common look (glass panels, buttons, settings).',
+        ],
+      },
+      { type: 'h3', text: 'What the app downloads' },
+      {
+        type: 'p',
+        text: 'For each place the app sends one request to Open-Meteo, a free weather service that needs no account. Every 15 minutes it quietly refreshes the forecast in the background. It downloads:',
+      },
+      {
+        type: 'list',
+        items: [
+          'the weather now: temperature and feels-like, wind and gusts, humidity, pressure, visibility, UV, rain or snow, and cloud cover low, middle and high;',
+          'what the clouds need: how cloudy it is at nine heights up to about 10 km, how much energy the air has for storms, how much sunshine reaches the ground and how the wind blows high up;',
+          'the forecast for the coming hours, quarter hours (“Rain in 25 minutes”) and the week.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'A city can be typed by name, picked on the map or taken from the device’s location, which is rounded to about a kilometre before it leaves the browser. On the first visit the app asks for nothing: it shows the city of the computer’s time zone.',
+      },
+      { type: 'h3', text: 'From numbers to the sky' },
+      {
+        type: 'p',
+        text: 'There are no fixed scenes like “a sunny morning” or “a rainy evening”. Everything follows from the numbers: how high the sun is, how much of the sky is cloudy, how far one can see. When the forecast changes, the sky changes smoothly over about a second.',
+      },
+      {
+        type: 'p',
+        text: 'The clouds are 3D, drawn by my own engine, modelled on the technique used in the game Horizon Zero Dawn. For every point of the screen the program looks into the sky and checks how much cloud is there and how much light gets through it. That is why the clouds have volume and bright edges, and an overcast sky stays grey instead of turning black.',
+      },
+    ],
+    solution: [
+      { type: 'h3', text: 'What the app works out' },
+      {
+        type: 'list',
+        items: [
+          'Where the clouds start: from how humid the air is near the ground. In fog they come down to the ground.',
+          'How tall they grow: from the energy for storms in the forecast. Without showers or a storm they stay ordinary puffy clouds and never become storm towers.',
+          'At which height each layer sits: low, middle and high clouds go where the forecast puts them.',
+          'How dense they are: from how deep the layer is and, by day, from how much sunshine really reaches the ground. A thick layer is dark underneath, a thin one lets the sun through.',
+          'How they move: low clouds with the wind about 1.5 km up, high ones with the wind about 9 km up, sped up like a time-lapse.',
+          'The light: the sun and the moon are where they really are, the moon in its real phase. Daylight follows the height of the sun, not the clock, so an overcast evening gets dark sooner than a clear one, and sunset colours appear only when the sun is really low.',
+        ],
+      },
+      { type: 'h3', text: 'So that the sky agrees with the forecast' },
+      {
+        type: 'list',
+        items: [
+          '60 % cloud cover covers 60 % of the sky: I measured how the clouds are drawn and tuned them so the percentage holds.',
+          'No layer of cloud may cover more of the sky than all the clouds together. Over Scandinavia one weather model gives contradictory numbers, such as a full low layer under a sky described as mainly clear. I checked this rule on 4 032 real hours from 42 places.',
+          'Rain always falls from a cloud: when the forecast says it rains, there is enough cloud overhead.',
+          'When the description says it rains but the measured rainfall is zero, the scene shows rain typical of the description, and the other way round.',
+          'Rain and snow are counted per hour, so a shower looks as heavy as it really is.',
+          'Fog means visibility under a kilometre: the sky fades into grey.',
+          'The text stays readable over any sky: the app looks at the picture behind each part of the page and picks dark or light lettering.',
+        ],
+      },
+      { type: 'h3', text: 'Every kind of weather' },
+      {
+        type: 'p',
+        text: 'The app recognises all 28 kinds of weather in the forecast, each with its description in 33 languages and its own look:',
+      },
+      {
+        type: 'list',
+        items: [
+          'clear sky, mainly clear, partly cloudy and overcast;',
+          'fog and freezing fog;',
+          'drizzle and freezing drizzle;',
+          'rain, from slight to heavy, and freezing rain;',
+          'snow, from slight to heavy, and snow grains;',
+          'rain and snow showers;',
+          'thunderstorms, also with hail.',
+        ],
+      },
+      { type: 'h3', text: 'Clouds at three heights' },
+      {
+        type: 'list',
+        items: [
+          'Low: a flat grey layer, as on a dull autumn day; puffy fair-weather clouds that grow taller when the air is unstable; and, only in a storm, a storm cloud up to 12 km high with a flat top like an anvil.',
+          'Middle: a layer of small cloudlets, or a thin veil above the low clouds.',
+          'High: thin, feathery streaks along the wind and, when they cover the sky, a milky veil.',
+        ],
+      },
+      { type: 'h3', text: 'Rain, snow and the rest' },
+      {
+        type: 'list',
+        items: [
+          'Rain, drizzle, freezing rain, snow, rain with snow, snow grains and hail, each looking and falling in its own way. Showers come and go in waves, and the wind slants the rain.',
+          'Lightning in a storm, lighting up the clouds around it.',
+          'Fog and haze, depending on how far one can see.',
+          'Frost on the window when it freezes, growing in from the edges as it gets colder.',
+          'Diamond dust: ice crystals glittering in the air on very cold, clear days.',
+          'Sunbeams through gaps in the clouds, a glow around the sun, and stars and the moon at night.',
+        ],
+      },
+      { type: 'h3', text: 'Test panel' },
+      {
+        type: 'p',
+        text: 'A hidden panel lets me set any weather by hand and see what the app works out from it: 26 ready-made weathers (from a clear sky to a blizzard and a hailstorm), the time and date, the clouds, the wind, rain and snow, the temperature and the visibility. Every rule above was checked there.',
+      },
+      { type: 'h3', text: 'Smooth on any device' },
+      {
+        type: 'list',
+        items: [
+          'Only a quarter of the cloud image is drawn anew in each frame; the rest comes from the previous frames.',
+          'Five quality levels: the app starts at the right one for the device and steps down by itself when the device cannot keep up. Every level shows the same sky, only more or less sharp.',
+          'When the system asks for less motion, the sky stands still and refreshes once a minute.',
+          'In the extension the search box loads first and the sky after it, and a tab left in the background frees the computer after 5 minutes.',
         ],
       },
     ],
     outcome: [
       {
         type: 'p',
-        text: 'The app’s background shows a sky computed from the same forecast the user reads, and runs smoothly from a powerful computer to an ordinary phone, with no paid access to data. The weather can be checked for a city picked on the map, typed by name or taken from the phone’s location. After the engine was split into parts, the picture came out identical to before, which I checked automatically on 20 000 random settings, and the app got 197 kB smaller.',
+        text: 'Both apps show a sky computed from the same forecast the user reads, from a powerful computer to an ordinary phone, on free data and with no server of their own. The weather can be checked for a city typed by name, a point on the map or the device’s location, in 33 languages.',
       },
       {
         type: 'p',
-        text: 'Since 2026 the same sky also runs in Not Another Weather Tab, a new-tab browser extension built from the same monorepo.',
+        text: 'Since December 2026 the same sky also runs in Not Another Weather Tab; the extension will soon be in the Chrome Web Store. Here it is on one day, 14 December 2026, with each place’s real weather:',
+      },
+      {
+        type: 'gallery',
+        images: [
+          {
+            src: '/case-studies/anotherweather/tab-en-1.jpg',
+            width: 1280,
+            height: 800,
+            alt: 'Not Another Weather Tab over Arusha: pink clouds at sunset, the weather, the search box and the next hours',
+            caption:
+              'Arusha, with the sky set to sunset: clouds lit pink from below, thin high streaks and a pale moon.',
+          },
+          {
+            src: '/case-studies/anotherweather/tab-en-2.jpg',
+            width: 1280,
+            height: 800,
+            alt: 'Not Another Weather Tab over Gaborone by day, with sunbeams through the clouds',
+            caption:
+              'Gaborone by day: sunbeams through the gaps between the clouds.',
+          },
+          {
+            src: '/case-studies/anotherweather/tab-en-3.jpg',
+            width: 1280,
+            height: 800,
+            alt: 'Not Another Weather Tab in Geilo: snow falling from a grey sky, frost on the edges of the window',
+            caption:
+              'Geilo, −7 °C and snow: flakes under a grey sky, frost creeping in from the edges of the window.',
+          },
+          {
+            src: '/case-studies/anotherweather/tab-en-4.jpg',
+            width: 1280,
+            height: 800,
+            alt: 'Not Another Weather Tab in Asheville: slanting heavy rain and the week’s forecast',
+            caption:
+              'Asheville in heavy rain: slanting drops, and the forecast switched to the week.',
+          },
+          {
+            src: '/case-studies/anotherweather/tab-en-5.jpg',
+            width: 1280,
+            height: 800,
+            alt: 'Not Another Weather Tab in Harbin at night: stars, the moon, thick frost and the sky settings open',
+            caption:
+              'Harbin at night, −17 °C and a clear sky: stars, the moon in its phase, thick frost on the window and the sky settings open.',
+          },
+        ],
       },
     ],
     lessons: [
-      'Measure first, then change: the cloud cover rule came in only after checking thousands of real hours, not on the strength of one screenshot.',
+      'Measure first, then change: the cloud rule came in only after checking thousands of real hours, not on the strength of one screenshot.',
+      'A forecast can contradict itself. Deciding once which number wins, and sticking to it everywhere, matters as much as good graphics.',
       'Striking 3D graphics in the browser work on a phone too, as long as you assume from the start that different devices get different quality.',
     ],
   },

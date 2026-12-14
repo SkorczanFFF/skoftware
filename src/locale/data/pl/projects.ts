@@ -42,6 +42,13 @@ export const projects: ProjectEntry[] = [
     cvDescription:
       'Kolejna aplikacja pogodowa, ale ta jest zgoła inna. Tło aplikacji to trójwymiarowa scena z wolumetrycznymi chmurami, symulująca pogodę w czasie rzeczywistym na podstawie danych z Open-Meteo. Prognoza pogody jest wyświetlana dla wybranego miasta przez mapę, geolokalizację lub wpisaną nazwę. To samo niebo działa też na każdej nowej karcie w rozszerzeniu przeglądarki Not Another Weather Tab: oba produkty dzielą jedną scenę 3D w jednym monorepo.',
     live: 'https://www.yet-another-weather-app.skoftware.pl/',
+    liveLinks: [
+      {
+        href: 'https://www.yet-another-weather-app.skoftware.pl/',
+        label: 'app',
+      },
+      { label: 'tab' },
+    ],
     git: 'https://github.com/SkorczanFFF/AnotherWeather/',
   },
   {

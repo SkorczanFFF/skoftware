@@ -39,7 +39,7 @@ export const caseStudies: CaseStudyEntry[] = [
     serviceSlug: 'integracja-ai',
   },
   {
-    slug: 'yawa-volumetric-clouds',
+    slug: 'anotherweather',
     title: 'AnotherWeather: a sky computed from the forecast',
     summary:
       'AnotherWeather: the sky as it really is over a place, its clouds built from the forecast by a custom 3D engine that runs smoothly on an ordinary phone too. The website Yet Another Weather App shows it behind the full forecast, the extension Not Another Weather Tab on every new tab, with a search box and a compact forecast.',
@@ -50,8 +50,10 @@ export const caseStudies: CaseStudyEntry[] = [
       'React',
       'TypeScript',
       'Three.js',
+      'React Three Fiber',
       'GLSL',
       'Sass',
+      'Vite',
       'Chrome Extension API',
       'Open-Meteo',
     ],

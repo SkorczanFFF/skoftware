@@ -38,7 +38,12 @@ function ProjectLinks({
 }) {
   const { t } = useLocale();
   const caseStudy = caseStudyForProject(t, project.id);
-  if (!project.git && !project.live && !caseStudy) return null;
+  const liveLinks = (
+    project.liveLinks ?? [
+      { href: project.live, label: project.liveLabel ?? t.portfolioLiveDemo },
+    ]
+  ).filter((link): link is { href: string; label: string } => !!link.href);
+  if (!project.git && !liveLinks.length && !caseStudy) return null;
   const iconClass = iconsOnly ? ICON_ONLY_CLASS : ICON_CLASS;
   const labelClass = `relative font-unica text-sm uppercase leading-none tracking-wider md:text-[15px] ${iconsOnly ? 'md:sr-only' : ''}`;
 
@@ -46,18 +51,17 @@ function ProjectLinks({
     <div
       className={`flex border-2 border-t-0 border-orange bg-primary-blue md:w-10 md:flex-col md:border-l-0 md:border-t-2 ${className}`}
     >
-      {project.live && (
+      {liveLinks.map((link) => (
         <ExternalLink
-          href={project.live}
-          label={project.liveLabel ?? t.portfolioLiveDemo}
+          key={link.href}
+          href={link.href}
+          label={link.label}
           className={LINK_CLASS}
         >
           <GlobalIcon className={iconClass} aria-hidden='true' />
-          <span className={labelClass}>
-            {project.liveLabel ?? t.portfolioLiveDemo}
-          </span>
+          <span className={labelClass}>{link.label}</span>
         </ExternalLink>
-      )}
+      ))}
       {caseStudy && (
         <Link href={caseStudyHref(caseStudy.slug)} className={LINK_CLASS}>
           <ArticleIcon className={iconClass} aria-hidden='true' />
