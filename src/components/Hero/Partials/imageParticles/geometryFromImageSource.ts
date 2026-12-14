@@ -23,7 +23,9 @@ export function sampleTextureToParticleGeometry(
   const canvas = document.createElement('canvas');
   canvas.width = sampleWidth;
   canvas.height = sampleHeight;
-  const ctx = canvas.getContext('2d');
+  // Read once on the CPU: a GPU-backed canvas would hand the pixels back
+  // through a synchronous round trip to the GPU.
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return null;
 
   ctx.clearRect(0, 0, sampleWidth, sampleHeight);

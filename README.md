@@ -76,6 +76,7 @@ Problem-driven write-ups at `/case-studies/<slug>` (`/en/case-studies/<slug>`), 
 - Camera rig follows the mouse on desktop and device orientation on mobile (iOS permission on first touch)
 - Tap/click shockwaves through the particles, with a CSS ripple and haptic feedback where supported
 - Frameloop stops when the hero leaves the viewport; `dpr` capped at 1, no antialiasing
+- Shaders compile in the background before the first frame; shader error checks run in development only
 
 ### Motion (GSAP, ScrollTrigger, Lenis)
 

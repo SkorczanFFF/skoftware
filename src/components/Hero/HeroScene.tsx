@@ -1,5 +1,5 @@
 import { Float } from '@react-three/drei';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as easing from 'maath/easing';
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -68,6 +68,31 @@ function Rig({
   return null;
 }
 
+/**
+ * Compiles the finished scene's shaders in the background (the browser's
+ * parallel shader compile) and reports when they are ready, so the first
+ * frame does not wait on the compiler.
+ */
+function Precompile({ onDone }: { onDone: () => void }) {
+  const { gl, scene, camera } = useThree();
+
+  useEffect(() => {
+    // Reading a shader's error log is a synchronous round trip to the GPU,
+    // about a frame each, three per shader: ~150 ms on the first frame. The
+    // shaders are fixed, so only development checks them.
+    gl.debug.checkShaderErrors = process.env.NODE_ENV !== 'production';
+    let live = true;
+    gl.compileAsync(scene, camera).finally(() => {
+      if (live) onDone();
+    });
+    return () => {
+      live = false;
+    };
+  }, [gl, scene, camera, onDone]);
+
+  return null;
+}
+
 export default function HeroScene(): React.JSX.Element {
   const { t } = useLocale();
   const { tier } = useViewport();
@@ -126,10 +151,11 @@ export default function HeroScene(): React.JSX.Element {
           <div
             className={`h-full w-full transition-opacity duration-700 ease-out ${sceneReady ? 'opacity-100' : 'opacity-0'}`}
           >
-            {/* Frameloop as a prop: Canvas re-applies it on every render. Scroll
-                measuring off: it re-rendered the Canvas on every scroll. */}
+            {/* Frameloop as a prop: Canvas re-applies it on every render; no
+                frames until the shaders are compiled. Scroll measuring off: it
+                re-rendered the Canvas on every scroll. */}
             <Canvas
-              frameloop={inView ? 'always' : 'demand'}
+              frameloop={!sceneReady ? 'never' : inView ? 'always' : 'demand'}
               resize={{ scroll: false }}
               camera={{ position: [0, 0, -21], fov: 50 }}
               dpr={[0.25, 1]}
@@ -150,13 +176,15 @@ export default function HeroScene(): React.JSX.Element {
                   rotationIntensity={0.5}
                 >
                   <Scene
-                    onReady={handleReady}
                     isMobile={isMobile}
                     viewport={tier}
                     gyroRef={isMobile ? gyroRef : undefined}
                     pulse={pulse}
                   />
                 </Float>
+                {/* After the scene in the same boundary: it mounts once every
+                    mesh, texture and font is in place. */}
+                <Precompile onDone={handleReady} />
               </Suspense>
             </Canvas>
           </div>

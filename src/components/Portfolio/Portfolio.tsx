@@ -32,8 +32,13 @@ export default function Portfolio(): React.JSX.Element {
   });
 
   // After the panel width changes, the layout reflows; recompute the pinned
-  // horizontal scroll end so it stays in sync with the new track width.
+  // horizontal scroll end so it stays in sync with the new track width. Not
+  // on mount: usePortfolioScroll has just measured, and every refresh
+  // re-measures all the page's triggers.
+  const measuredW = useRef(panelW);
   useEffect(() => {
+    if (measuredW.current === panelW) return;
+    measuredW.current = panelW;
     ScrollTrigger.refresh();
   }, [panelW]);
 

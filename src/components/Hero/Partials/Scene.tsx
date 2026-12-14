@@ -1,6 +1,6 @@
 import { Billboard } from '@react-three/drei';
 import { ThreeElements, useLoader } from '@react-three/fiber';
-import React, { useEffect } from 'react';
+import React from 'react';
 import * as THREE from 'three';
 
 import type { GyroRef } from '@/hooks/useDeviceOrientation';
@@ -24,7 +24,6 @@ const SCENE_CONFIG = {
 const PORTRAIT_EXCLUDE_Y: [number, number] = [106, 432];
 
 type SceneProps = ThreeElements['group'] & {
-  onReady?: () => void;
   isMobile?: boolean;
   viewport?: ViewportTier;
   gyroRef?: GyroRef;
@@ -32,7 +31,6 @@ type SceneProps = ThreeElements['group'] & {
 };
 
 const Scene = ({
-  onReady,
   isMobile = false,
   viewport = 'desktop',
   gyroRef,
@@ -40,10 +38,6 @@ const Scene = ({
   ...groupProps
 }: SceneProps) => {
   const cfg = SCENE_CONFIG[viewport];
-
-  useEffect(() => {
-    if (onReady) requestAnimationFrame(() => onReady());
-  }, [onReady]);
 
   const portraitX = cfg.groupX + (cfg.targetX - cfg.groupX) / cfg.scale;
 

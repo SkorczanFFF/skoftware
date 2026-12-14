@@ -60,7 +60,8 @@ function sampleAlphaMap(
   const canvas = document.createElement('canvas');
   canvas.width = sw;
   canvas.height = sh;
-  const ctx = canvas.getContext('2d');
+  // CPU-backed, as in geometryFromImageSource: a one-off pixel read.
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return null;
   ctx.drawImage(src as CanvasImageSource, 0, 0, sw, sh);
   const data = ctx.getImageData(0, 0, sw, sh);
