@@ -32,12 +32,12 @@
    to an item while it crosses the middle of the viewport. */
 @custom-variant scroll-active (&:where(.is-active, .is-active *));
 
-/* Scroll velocity, −1..1, written by useScrollVelocity every frame it moves.
-   Registered so the browser keeps a number and re-resolves only the rules
-   that read it, instead of re-parsing a token stream across the tree. */
+/* Scroll velocity, −1..1, written by useScrollVelocity every frame it moves,
+   straight onto each element that reads it — not inherited, so a change
+   restyles those elements alone. A new reader goes into the hook's READERS. */
 @property --scroll-velocity {
   syntax: '<number>';
-  inherits: true;
+  inherits: false;
   initial-value: 0;
 }
 

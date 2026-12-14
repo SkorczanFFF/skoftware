@@ -179,7 +179,7 @@ src/
 │   ├── useReveal.ts               # Scrubbed depth reveal per item
 │   ├── useLetterReveal.ts         # Section titles letter by letter
 │   ├── useSectionExit.ts          # Section fades back as it scrolls out
-│   ├── useScrollVelocity.ts       # --scroll-velocity on <html>
+│   ├── useScrollVelocity.ts       # --scroll-velocity on the elements that read it
 │   ├── useRouteTransition.ts      # Route curtain and locale blink
 │   ├── useMagnetic.ts             # Magnetic CTAs
 │   ├── useHeaderScroll.ts         # Header flatten + scroll progress

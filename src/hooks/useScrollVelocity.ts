@@ -6,10 +6,17 @@ import { prefersReducedMotion } from '@/lib/motion';
 /** px/s that counts as a full flick; anything faster saturates. */
 const FULL_FLICK = 2500;
 
+/** Every rule that reads `--scroll-velocity` (globals.css). */
+const READERS = '.scroll-lean, .logo-letter, .burger-line, .arrow-down';
+
 /**
- * Publishes the scroll velocity on <html> as `--scroll-velocity`, −1..1, for
- * CSS to read the way a shader reads a uniform: the section arrows stretch
- * with it and `.scroll-lean` text leans into it (globals.css).
+ * Publishes the scroll velocity as `--scroll-velocity`, −1..1, for CSS to
+ * read the way a shader reads a uniform: the section arrows stretch with it
+ * and `.scroll-lean` text leans into it (globals.css).
+ *
+ * Written on each reader rather than on <html>: a change there recomputes the
+ * style of the whole document, ~10 ms a frame, which alone made scrolling
+ * drop frames even on fast machines. The readers come to a few dozen nodes.
  *
  * ScrollTrigger only reports while the page moves, so the value is handed
  * to a decay tween — that is what lets it settle to zero instead of freezing
@@ -19,10 +26,14 @@ export function useScrollVelocity() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
-    const root = document.documentElement;
     const state = { velocity: 0 };
-    const publish = () =>
-      root.style.setProperty('--scroll-velocity', state.velocity.toFixed(3));
+    const readers = () => document.querySelectorAll<HTMLElement>(READERS);
+    const publish = () => {
+      const value = state.velocity.toFixed(3);
+      readers().forEach((el) =>
+        el.style.setProperty('--scroll-velocity', value),
+      );
+    };
 
     const trigger = ScrollTrigger.create({
       onUpdate: (self) => {
@@ -47,7 +58,7 @@ export function useScrollVelocity() {
     return () => {
       trigger.kill();
       gsap.killTweensOf(state);
-      root.style.removeProperty('--scroll-velocity');
+      readers().forEach((el) => el.style.removeProperty('--scroll-velocity'));
     };
   }, []);
 }
