@@ -145,6 +145,9 @@ export const en: Dictionary = {
   caseStudySolutionTitle: 'Solution',
   caseStudyOutcomeTitle: 'Result',
   caseStudyLessonsTitle: 'What I learned',
+  caseStudyGalleryPrev: 'Previous screenshot',
+  caseStudyGalleryNext: 'Next screenshot',
+  caseStudyGalleryClose: 'Close',
 
   caseStudyPrev: 'Previous',
   caseStudyNext: 'Next',

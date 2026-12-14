@@ -58,7 +58,8 @@ export type CaseStudyBlock =
   | { type: 'h3'; text: string }
   | { type: 'list'; items: string[] }
   | ({ type: 'image'; caption?: string } & CaseStudyImage)
-  | { type: 'code'; code: string; lang?: string };
+  | { type: 'code'; code: string; lang?: string }
+  | { type: 'gallery'; images: CaseStudyGalleryImage[] };
 
 export type CaseStudyKind = 'personal' | 'work' | 'client';
 
@@ -71,6 +72,8 @@ export type CaseStudyImage = {
   width?: number;
   height?: number;
 };
+
+export type CaseStudyGalleryImage = CaseStudyImage & { caption?: string };
 
 /**
  * The article itself: `data/{pl,en}/caseStudyBodies.ts`, keyed by slug and

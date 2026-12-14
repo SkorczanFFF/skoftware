@@ -1,5 +1,7 @@
 import React from 'react';
 
+import Gallery from '@/components/CaseStudy/Gallery';
+
 import type { CaseStudyBlock } from '@/locale/types';
 
 export default function Blocks({ blocks }: { blocks: CaseStudyBlock[] }) {
@@ -66,6 +68,8 @@ export default function Blocks({ blocks }: { blocks: CaseStudyBlock[] }) {
                 <code data-lang={block.lang}>{block.code}</code>
               </pre>
             );
+          case 'gallery':
+            return <Gallery key={i} images={block.images} />;
           default:
             return null;
         }

@@ -27,6 +27,10 @@ export type CaseStudyStrings = {
   caseStudyOutcomeTitle: string;
   caseStudyLessonsTitle: string;
 
+  caseStudyGalleryPrev: string;
+  caseStudyGalleryNext: string;
+  caseStudyGalleryClose: string;
+
   caseStudyPrev: string;
   caseStudyNext: string;
   caseStudyAll: string;

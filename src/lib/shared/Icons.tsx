@@ -28,7 +28,14 @@ import {
   HiSparkles,
   HiWrenchScrewdriver,
 } from 'react-icons/hi2';
-import { IoCallSharp, IoLogoDocker, IoLogoReact } from 'react-icons/io5';
+import {
+  IoCallSharp,
+  IoChevronBack,
+  IoChevronForward,
+  IoClose,
+  IoLogoDocker,
+  IoLogoReact,
+} from 'react-icons/io5';
 import { LiaCookieBiteSolid } from 'react-icons/lia';
 import {
   SiAutodesk,
@@ -76,6 +83,9 @@ export const GlobalIcon = AiOutlineGlobal as IconType;
 export const GlobeIcon = BsGlobe2 as IconType;
 export const MailIcon = AiFillMail as IconType;
 export const CallIcon = IoCallSharp as IconType;
+export const ChevronLeftIcon = IoChevronBack as IconType;
+export const ChevronRightIcon = IoChevronForward as IconType;
+export const CloseIcon = IoClose as IconType;
 export const PdfIcon = AiFillFilePdf as IconType;
 export const PrintIcon = AiFillPrinter as IconType;
 

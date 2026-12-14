@@ -189,7 +189,7 @@ export default function CaseStudyArticle({ entry, body, prev, next }: Props) {
                     aria-hidden='true'
                   />
                 </div>
-                <div className='flex max-w-prose flex-col gap-5'>
+                <div className='flex min-w-0 flex-col gap-5 *:max-w-prose'>
                   <Blocks blocks={phase.blocks} />
                 </div>
               </section>

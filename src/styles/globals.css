@@ -127,6 +127,11 @@ html {
   overflow-x: clip;
 }
 
+/* Lenis ignores the open dialog (data-lenis-prevent); the page behind it must not scroll natively either. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   background-color: var(--color-primary-blue);
   overflow-x: clip;

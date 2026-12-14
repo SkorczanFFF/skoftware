@@ -117,7 +117,9 @@ describe('case study references', () => {
       ...pl.map((c) => c.cover),
       ...Object.values(plBodies).flatMap((body) =>
         phasesOf(body).flatMap((phase) =>
-          phase.map((b) => (b.type === 'image' ? b : undefined)),
+          phase.flatMap((b) =>
+            b.type === 'image' ? [b] : b.type === 'gallery' ? b.images : [],
+          ),
         ),
       ),
     ];
