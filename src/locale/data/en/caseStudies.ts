@@ -40,18 +40,26 @@ export const caseStudies: CaseStudyEntry[] = [
   },
   {
     slug: 'yawa-volumetric-clouds',
-    title: 'Yet Another Weather App: a sky computed from the forecast',
+    title: 'AnotherWeather: a sky computed from the forecast',
     summary:
-      'The background of a weather app shows the sky as it really is over the chosen place: the clouds are built from the forecast numbers, not from a ready-made animation. A custom 3D cloud engine that runs smoothly on an ordinary phone too, and now also on every new tab, in a browser extension built on the same scene.',
+      'AnotherWeather: the sky as it really is over a place, its clouds built from the forecast by a custom 3D engine that runs smoothly on an ordinary phone too. The website Yet Another Weather App shows it behind the full forecast, the extension Not Another Weather Tab on every new tab, with a search box and a compact forecast.',
     kind: 'personal',
     year: '2022–2026',
     role: 'Author: concept, 3D graphics, weather model, interface',
-    stack: ['React', 'TypeScript', 'Three.js', 'GLSL', 'Sass', 'Open-Meteo'],
+    stack: [
+      'React',
+      'TypeScript',
+      'Three.js',
+      'GLSL',
+      'Sass',
+      'Chrome Extension API',
+      'Open-Meteo',
+    ],
     cover: {
       src: '/projects/yawa.jpg',
       width: 1920,
       height: 1080,
-      alt: 'Yet Another Weather App: 3D scene with clouds over a map',
+      alt: 'Yet Another Weather App: the forecast for Halifax over a 3D sky at sunrise',
     },
     links: {
       live: 'https://www.yet-another-weather-app.skoftware.pl/',

@@ -134,6 +134,10 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
         type: 'p',
         text: 'The app’s background shows a sky computed from the same forecast the user reads, and runs smoothly from a powerful computer to an ordinary phone, with no paid access to data. The weather can be checked for a city picked on the map, typed by name or taken from the phone’s location. After the engine was split into parts, the picture came out identical to before, which I checked automatically on 20 000 random settings, and the app got 197 kB smaller.',
       },
+      {
+        type: 'p',
+        text: 'Since 2026 the same sky also runs in Not Another Weather Tab, a new-tab browser extension built from the same monorepo.',
+      },
     ],
     lessons: [
       'Measure first, then change: the cloud cover rule came in only after checking thousands of real hours, not on the strength of one screenshot.',

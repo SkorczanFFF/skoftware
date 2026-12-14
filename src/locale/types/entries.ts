@@ -13,9 +13,13 @@ export type ProjectEntry = {
   /** Optional second screenshot. */
   pic2?: string;
   title: string;
+  /** The name on the CV; falls back to `title`. */
+  cvTitle?: string;
   /** Shorter name for the portfolio rail. */
   navTitle?: string;
   technos: string;
+  /** The stack on the CV; falls back to `technos`. */
+  cvTechnos?: string;
   description: string;
   /** Shorter description for the CV; falls back to `description`. */
   cvDescription?: string;

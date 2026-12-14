@@ -40,18 +40,26 @@ export const caseStudies: CaseStudyEntry[] = [
   },
   {
     slug: 'yawa-volumetric-clouds',
-    title: 'Yet Another Weather App: niebo policzone z prognozy pogody',
+    title: 'AnotherWeather: niebo policzone z prognozy pogody',
     summary:
-      'Tło aplikacji pogodowej pokazuje niebo takie, jakie jest w wybranym miejscu: chmury powstają z liczb z prognozy, a nie z gotowej animacji. Własny silnik chmur 3D, który działa płynnie także na zwykłym telefonie, a dziś również na każdej nowej karcie, w rozszerzeniu przeglądarki zbudowanym na tej samej scenie.',
+      'AnotherWeather: niebo takie, jakie jest nad danym miejscem, z chmurami liczonymi z prognozy przez własny silnik 3D, który działa płynnie także na zwykłym telefonie. Strona Yet Another Weather App pokazuje je za pełną prognozą, rozszerzenie Not Another Weather Tab na każdej nowej karcie, z wyszukiwarką i skróconą prognozą.',
     kind: 'personal',
     year: '2022–2026',
     role: 'Autor: koncepcja, grafika 3D, model pogody, interfejs',
-    stack: ['React', 'TypeScript', 'Three.js', 'GLSL', 'Sass', 'Open-Meteo'],
+    stack: [
+      'React',
+      'TypeScript',
+      'Three.js',
+      'GLSL',
+      'Sass',
+      'Chrome Extension API',
+      'Open-Meteo',
+    ],
     cover: {
       src: '/projects/yawa.jpg',
       width: 1920,
       height: 1080,
-      alt: 'Yet Another Weather App: scena 3D z chmurami nad mapą',
+      alt: 'Yet Another Weather App: prognoza dla Halifaksu na tle nieba 3D o wschodzie słońca',
     },
     links: {
       live: 'https://www.yet-another-weather-app.skoftware.pl/',

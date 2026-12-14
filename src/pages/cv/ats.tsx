@@ -114,9 +114,13 @@ export default function AtsCv(): React.JSX.Element {
             {resumeProjects(t).map((project) => (
               <div key={project.id} className='mb-2'>
                 <h3 className='font-grotesk text-[12px] font-bold'>
-                  {project.title.replace(/^★ /, '')}
+                  {(project.cvTitle ?? project.title).replace(/^★ /, '')}
                 </h3>
-                <p>{project.technos.split(' • ').join(', ')}</p>
+                <p>
+                  {(project.cvTechnos ?? project.technos)
+                    .split(' • ')
+                    .join(', ')}
+                </p>
                 <p>{project.cvDescription ?? project.description}</p>
                 <p>
                   {project.git && <a href={project.git}>{project.git}</a>}

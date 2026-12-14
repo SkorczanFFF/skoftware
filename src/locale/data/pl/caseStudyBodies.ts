@@ -133,6 +133,10 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
         type: 'p',
         text: 'Tło aplikacji pokazuje niebo policzone z tej samej prognozy, którą widzi użytkownik, i działa płynnie od mocnego komputera po zwykły telefon, bez płatnego dostępu do danych. Pogodę można sprawdzić dla miasta wskazanego na mapie, wpisanego z nazwy albo z lokalizacji telefonu. Po podziale silnika na części obraz wyszedł identyczny jak wcześniej, co sprawdziłem automatycznie na 20 000 losowych ustawieniach, a aplikacja zmniejszyła się o 197 kB.',
       },
+      {
+        type: 'p',
+        text: 'Od 2026 roku to samo niebo działa też w Not Another Weather Tab, rozszerzeniu przeglądarki na nową kartę, budowanym z tego samego monorepo.',
+      },
     ],
     lessons: [
       'Najpierw zmierzyć, potem zmieniać: zasada zachmurzenia weszła dopiero po sprawdzeniu tysięcy prawdziwych godzin, a nie na podstawie jednego zrzutu ekranu.',

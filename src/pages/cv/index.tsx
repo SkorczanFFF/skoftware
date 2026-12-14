@@ -402,10 +402,10 @@ export default function CV(): React.JSX.Element {
                       <div key={project.id}>
                         <div className='flex items-baseline justify-between'>
                           <p className='text-[11px] font-bold text-primary-blue'>
-                            {project.title}
+                            {project.cvTitle ?? project.title}
                           </p>
                           <p className='text-[9px] text-primary-blue/50'>
-                            {project.technos}
+                            {project.cvTechnos ?? project.technos}
                           </p>
                         </div>
                         <p className='text-[9px] leading-[11px] text-primary-blue/80 mt-[1px] text-justify'>

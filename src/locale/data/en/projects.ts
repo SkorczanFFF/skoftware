@@ -29,12 +29,17 @@ export const projects: ProjectEntry[] = [
   {
     id: 1,
     pic: '/projects/yawa.jpg',
-    pic2: '/projects/yawa_2.jpg',
-    title: 'Yet Another Weather App',
-    navTitle: 'YAWA',
+    pic2: '/projects/another_weather_tab.jpg',
+    title: 'AnotherWeather',
+    // The CV keeps the app's entry until it is laid out for both.
+    cvTitle: 'Yet Another Weather App',
     technos:
+      'React • React Three Fiber/Three.js • GLSL • TypeScript • Sass • Chrome Extension API • Open-Meteo API',
+    cvTechnos:
       'React • React Three Fiber/Three.js • TypeScript • Sass • Open-Meteo API',
     description:
+      'AnotherWeather: a live 3D sky with volumetric clouds, computed from the forecast. Yet Another Weather App: a website with the forecast for any city over that sky. Not Another Weather Tab: a browser extension with that sky, a search box and a compact forecast on every new tab.',
+    cvDescription:
       'Weather apps are a dime a dozen, but this one is built differently. The background is a 3D scene with volumetric clouds that simulates the weather in real time from Open-Meteo data. The forecast is shown for a city selected via map, geolocation or entered city name. The same sky also runs on every new tab in Not Another Weather Tab, a browser extension: both share one 3D scene in a single monorepo.',
     live: 'https://www.yet-another-weather-app.skoftware.pl/',
     git: 'https://github.com/SkorczanFFF/AnotherWeather/',
