@@ -73,8 +73,8 @@ export type CaseStudyFact = { value: string; label: string };
 export type CaseStudyImage = {
   src: string;
   alt: string;
-  width?: number;
-  height?: number;
+  width: number;
+  height: number;
 };
 
 export type CaseStudyGalleryImage = CaseStudyImage & { caption?: string };

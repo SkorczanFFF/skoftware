@@ -3,6 +3,10 @@ const nextConfig = {
   transpilePackages: ['three', 'gsap'],
   reactStrictMode: true,
 
+  // next/image serves the screenshots resized to the screen, AVIF where the
+  // browser takes it.
+  images: { formats: ['image/avif', 'image/webp'] },
+
   // Inlined into server and client alike, so hydration sees the HTML's year.
   env: { BUILD_YEAR: String(new Date().getFullYear()) },
 

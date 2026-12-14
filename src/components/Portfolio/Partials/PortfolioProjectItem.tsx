@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import React, { useId, useState } from 'react';
 
@@ -8,6 +9,12 @@ import ExternalLink from '@/components/ui/ExternalLink';
 
 import { useLocale } from '@/locale/LocaleContext';
 import type { ProjectEntry } from '@/locale/types';
+
+// Every portfolio shot is 16:9. On desktop the panel is sized from the
+// viewport's height, so the shot spans about 95vh (portfolioPanelWidth).
+const SHOT_WIDTH = 1920;
+const SHOT_HEIGHT = 1080;
+const SHOT_SIZES = '(min-width: 768px) 95vh, 100vw';
 
 interface PortfolioProjectItemProps {
   project: ProjectEntry;
@@ -112,10 +119,12 @@ function ViewSwitch({
               : 'border-white/20 opacity-55 hover:opacity-90'
           }`}
         >
-          <img
+          <Image
             src={src}
             alt=''
-            loading='lazy'
+            width={SHOT_WIDTH}
+            height={SHOT_HEIGHT}
+            sizes='64px'
             className='block h-full w-full object-cover'
           />
         </button>
@@ -166,19 +175,23 @@ export default function PortfolioProjectItem({
         onPointerLeave={() => setPeek(false)}
         className='relative order-1 overflow-hidden border-2 border-orange md:col-start-1 md:row-start-2'
       >
-        <img
+        <Image
           src={project.pic}
           alt={t.screenshotOf.replace('{title}', project.title)}
           aria-hidden={view === 1 || undefined}
-          loading='lazy'
-          className='block w-full'
+          width={SHOT_WIDTH}
+          height={SHOT_HEIGHT}
+          sizes={SHOT_SIZES}
+          className='block h-auto w-full'
         />
         {project.pic2 && (
-          <img
+          <Image
             src={project.pic2}
             alt={t.screenshotAltView.replace('{title}', project.title)}
             aria-hidden={view === 0 || undefined}
-            loading='lazy'
+            width={SHOT_WIDTH}
+            height={SHOT_HEIGHT}
+            sizes={SHOT_SIZES}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 motion-reduce:transition-none ${(view === 1) !== (peek && !inert) ? 'opacity-100' : 'opacity-0'}`}
           />
         )}

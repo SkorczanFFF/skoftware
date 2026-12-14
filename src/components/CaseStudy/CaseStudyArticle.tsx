@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import React, { useRef } from 'react';
 
@@ -137,11 +138,13 @@ export default function CaseStudyArticle({ entry, body, prev, next }: Props) {
         >
           {entry.cover && (
             <figure className='cs-item'>
-              <img
+              <Image
                 src={entry.cover.src}
                 alt={entry.cover.alt}
                 width={entry.cover.width}
                 height={entry.cover.height}
+                sizes='(min-width: 1100px) 1020px, 100vw'
+                loading='eager'
                 className='block h-auto w-full border-2 border-orange object-cover'
               />
             </figure>

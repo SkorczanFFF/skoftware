@@ -109,6 +109,7 @@ Problem-driven write-ups at `/case-studies/<slug>` (`/en/case-studies/<slug>`), 
 ### Other
 
 - Active-section tracking in the header, scroll-to-top button
+- Screenshots through `next/image`: AVIF or WebP, sized to the screen
 - Custom cursor component (fine pointer only, off under reduced motion) — currently not mounted in `_app.tsx`
 - `ProfessionalService` JSON-LD with the service catalogue
 

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React from 'react';
 
 import Gallery from '@/components/CaseStudy/Gallery';
@@ -43,13 +44,12 @@ export default function Blocks({ blocks }: { blocks: CaseStudyBlock[] }) {
           case 'image':
             return (
               <figure key={i} className='cs-item my-2'>
-                <img
+                <Image
                   src={block.src}
                   alt={block.alt}
                   width={block.width}
                   height={block.height}
-                  loading='lazy'
-                  decoding='async'
+                  sizes='(min-width: 820px) 820px, 100vw'
                   className='block h-auto max-w-full border-2 border-raspberry/20 bg-primary-blue/3'
                 />
                 {block.caption && (

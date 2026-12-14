@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React, { useRef, useState } from 'react';
 
 import {
@@ -43,13 +44,16 @@ export default function Gallery({
               onClick={() => open(i)}
               className='group block w-full cursor-zoom-in overflow-hidden border-2 border-raspberry/20 bg-primary-blue/3 transition-colors duration-150 hover:border-raspberry focus-visible:border-raspberry'
             >
-              <img
+              <Image
                 src={image.src}
                 alt={image.alt}
                 width={image.width}
                 height={image.height}
-                loading='lazy'
-                decoding='async'
+                sizes={
+                  i === 0
+                    ? '(min-width: 1100px) 1020px, (min-width: 768px) 100vw, 85vw'
+                    : '(min-width: 1100px) 500px, (min-width: 768px) 50vw, 85vw'
+                }
                 className='block h-auto w-full transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none'
               />
             </button>
@@ -86,11 +90,12 @@ export default function Gallery({
         </button>
 
         <figure className='flex max-w-full flex-col items-center'>
-          <img
+          <Image
             src={shown.src}
             alt={shown.alt}
             width={shown.width}
             height={shown.height}
+            sizes='100vw'
             className='block h-auto max-h-[calc(100dvh-11rem)] w-auto max-w-full border-2 border-orange'
           />
           {shown.caption && (
