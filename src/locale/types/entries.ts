@@ -50,6 +50,8 @@ export type ProcessStep = {
 };
 
 export type FaqItem = {
+  /** Key into the FAQ tile icons; identical in PL and EN. */
+  icon: string;
   q: string;
   a: string;
 };

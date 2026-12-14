@@ -84,28 +84,35 @@ export const en: Dictionary = {
   ],
 
   faqSectionTitle: 'FAQ',
+  faqClose: 'Close answer',
   faqItems: [
     {
+      icon: 'Tag',
       q: 'How much does a project cost?',
       a: 'I quote every project individually — it depends on scope and complexity. Tell me what you want to build and I will come back with a concrete quote and timeline.',
     },
     {
+      icon: 'Receipt',
       q: 'Do you issue VAT invoices?',
       a: 'Yes. I operate as a registered business (SKOFTWARE Maciej Skorus) and issue VAT invoices.',
     },
     {
+      icon: 'MapPin',
       q: 'Do you work remotely or on-site?',
       a: 'Remotely with clients worldwide, and on-site in the Silesia region of Poland.',
     },
     {
+      icon: 'Code',
       q: 'Which technologies do you work with?',
-      a: 'React, Next.js, TypeScript, Python, Three.js, React Native, and in the cloud AWS (serverless) and Docker. I pick the stack to fit the problem, not the other way around.',
+      a: 'React, Next.js, TypeScript, Node.js, Python, Three.js, React Native, and in the cloud AWS (serverless) and Docker. I pick the stack to fit the problem, not the other way around.',
     },
     {
+      icon: 'Wrench',
       q: 'Do you handle maintenance after launch?',
       a: 'Yes — feature development, optimization, and ongoing support are a dedicated service (Maintenance & growth).',
     },
     {
+      icon: 'Language',
       q: 'What language do we communicate in?',
       a: 'Polish and English.',
     },

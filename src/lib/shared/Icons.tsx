@@ -25,6 +25,12 @@ import {
   HiDevicePhoneMobile,
   HiDocumentText,
   HiMapPin,
+  HiOutlineCodeBracket,
+  HiOutlineLanguage,
+  HiOutlineMapPin,
+  HiOutlineReceiptPercent,
+  HiOutlineTag,
+  HiOutlineWrenchScrewdriver,
   HiSparkles,
   HiWrenchScrewdriver,
 } from 'react-icons/hi2';
@@ -152,6 +158,14 @@ export const TanstackIcon = SiReactquery as IconType;
 export const PytestIcon = SiPytest as IconType;
 
 export const LocationIcon = HiMapPin as IconType;
+
+/** Outline marks for the FAQ tiles. */
+export const TagIcon = HiOutlineTag as IconType;
+export const ReceiptIcon = HiOutlineReceiptPercent as IconType;
+export const MapPinOutlineIcon = HiOutlineMapPin as IconType;
+export const CodeBracketIcon = HiOutlineCodeBracket as IconType;
+export const WrenchOutlineIcon = HiOutlineWrenchScrewdriver as IconType;
+export const LanguageIcon = HiOutlineLanguage as IconType;
 
 export const JestIcon = SiJest as IconType;
 export const GithubActionsIcon = SiGithubactions as IconType;

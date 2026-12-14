@@ -84,28 +84,35 @@ export const pl: Dictionary = {
   ],
 
   faqSectionTitle: 'FAQ',
+  faqClose: 'Zamknij odpowiedź',
   faqItems: [
     {
+      icon: 'Tag',
       q: 'Ile kosztuje projekt?',
       a: 'Każdy projekt wyceniam indywidualnie — zależy od zakresu i złożoności. Opisz, co chcesz zrobić, a wrócę z konkretną wyceną i terminem.',
     },
     {
+      icon: 'Receipt',
       q: 'Wystawiasz fakturę VAT?',
       a: 'Tak. Działam jako zarejestrowana firma (SKOFTWARE Maciej Skorus) i wystawiam faktury VAT.',
     },
     {
+      icon: 'MapPin',
       q: 'Pracujesz zdalnie czy na miejscu?',
       a: 'Zdalnie z klientami z całego świata, a na Śląsku również na miejscu.',
     },
     {
+      icon: 'Code',
       q: 'W jakich technologiach pracujesz?',
-      a: 'React, Next.js, TypeScript, Python, Three.js, React Native, a w chmurze AWS (serverless) i Docker. Stack dobieram do problemu, nie odwrotnie.',
+      a: 'React, Next.js, TypeScript, Node.js, Python, Three.js, React Native, a w chmurze AWS (serverless) i Docker. Stack dobieram do problemu, nie odwrotnie.',
     },
     {
+      icon: 'Wrench',
       q: 'Zajmujesz się utrzymaniem po wdrożeniu?',
       a: 'Tak — rozwój funkcji, optymalizacja i bieżące wsparcie to osobna usługa (Utrzymanie i rozwój).',
     },
     {
+      icon: 'Language',
       q: 'W jakim języku się komunikujemy?',
       a: 'Po polsku i po angielsku.',
     },

@@ -36,6 +36,7 @@ export type MarketingStrings = {
   processSteps: ProcessStep[];
 
   faqSectionTitle: string;
+  faqClose: string;
   faqItems: FaqItem[];
 
   portfolioTitle: string;
