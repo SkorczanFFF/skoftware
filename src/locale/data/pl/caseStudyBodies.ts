@@ -96,7 +96,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     problem: [
       {
         type: 'p',
-        text: 'Yet Another Weather App zaczęła się w 2022 roku jako zwykła aplikacja pogodowa. Chciałem, żeby jej tło nie było ozdobnikiem, tylko pokazywało niebo, które naprawdę jest nad wybranym miejscem. Jeśli prognoza mówi o niskich, gęstych chmurach i burzy, na ekranie ma być ciężkie, szare niebo z błyskawicami, a nie ładna animacja słoneczka.',
+        text: 'Not Another Weather App zaczęła się w 2022 roku jako zwykła aplikacja pogodowa, wtedy pod nazwą Yet Another Weather App. Chciałem, żeby jej tło nie było ozdobnikiem, tylko pokazywało niebo, które naprawdę jest nad wybranym miejscem. Jeśli prognoza mówi o niskich, gęstych chmurach i burzy, na ekranie ma być ciężkie, szare niebo z błyskawicami, a nie ładna animacja słoneczka.',
       },
       {
         type: 'p',
@@ -116,7 +116,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       {
         type: 'list',
         items: [
-          'Yet Another Weather App: strona z pełną prognozą (teraz, najbliższe 24 godziny i tydzień), wyszukiwarką miast, mapą i lokalizacją telefonu.',
+          'Not Another Weather App: strona z pełną prognozą (teraz, najbliższe 24 godziny i tydzień), wyszukiwarką miast, mapą i lokalizacją telefonu.',
           'Not Another Weather Tab: rozszerzenie Chrome z tym samym niebem na każdej nowej karcie, z wyszukiwarką na pierwszym miejscu, pogodą teraz i krótką prognozą.',
           'Wspólne części: dane pogodowe (pobieranie, wyszukiwanie miejsc, opisy w 33 językach), niebo 3D i wspólny wygląd (szklane panele, przyciski, ustawienia).',
         ],
@@ -235,7 +235,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       },
       {
         type: 'p',
-        text: 'Od grudnia 2026 roku to samo niebo działa też w Not Another Weather Tab; rozszerzenie wkrótce trafi do Chrome Web Store. Tak wyglądało jednego dnia, 14 grudnia 2026 roku, z prawdziwą pogodą w każdym z miejsc:',
+        text: 'Od grudnia 2026 roku to samo niebo działa też w Not Another Weather Tab, rozszerzeniu dostępnym w Chrome Web Store. Tak wyglądało jednego dnia, 15 grudnia 2026 roku, z prawdziwą pogodą w każdym z miejsc:',
       },
       {
         type: 'gallery',
@@ -246,39 +246,39 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
             height: 800,
             alt: 'Not Another Weather Tab nad Arushą: różowe chmury o zachodzie, pogoda, wyszukiwarka i najbliższe godziny',
             caption:
-              'Arusha z niebem ustawionym na zachód słońca: chmury podświetlone od dołu na różowo, cienkie smugi wysoko i blady księżyc.',
+              'Arusha z niebem ustawionym na zachód słońca: chmury podświetlone od dołu na różowo i słońce przy horyzoncie.',
           },
           {
             src: '/case-studies/anotherweather/tab-pl-2.jpg',
             width: 1280,
             height: 800,
-            alt: 'Not Another Weather Tab nad Gaborone w dzień, z promieniami słońca przez chmury',
+            alt: 'Not Another Weather Tab nad Marrakeszem rano, z promieniami słońca przez chmury',
             caption:
-              'Gaborone w dzień: promienie słońca przez prześwity między chmurami.',
+              'Marrakesz rano: promienie słońca przez prześwity między chmurami.',
           },
           {
             src: '/case-studies/anotherweather/tab-pl-3.jpg',
             width: 1280,
             height: 800,
-            alt: 'Not Another Weather Tab w Geilo: śnieg pada z szarego nieba, szron na krawędziach szyby',
+            alt: 'Not Another Weather Tab w Kirunie: śnieg pada z szarego nieba, szron na krawędziach szyby',
             caption:
-              'Geilo, −7 °C i śnieg: płatki pod szarym niebem i szron wchodzący na szybę od krawędzi.',
+              'Kiruna w nocy polarnej, −12 °C i śnieg: płatki pod szarym niebem i szron wchodzący na szybę od krawędzi.',
           },
           {
             src: '/case-studies/anotherweather/tab-pl-4.jpg',
             width: 1280,
             height: 800,
-            alt: 'Not Another Weather Tab w Asheville: skośny deszcz i prognoza na tydzień',
+            alt: 'Not Another Weather Tab w Iloilo nocą: mżawka pod chmurami w świetle księżyca i prognoza na tydzień',
             caption:
-              'Asheville w deszczu: skośne krople i prognoza przełączona na tydzień.',
+              'Iloilo nocą: lekka mżawka pod chmurami w świetle księżyca, gwiazdy w przerwach i prognoza przełączona na tydzień.',
           },
           {
             src: '/case-studies/anotherweather/tab-pl-5.jpg',
             width: 1280,
             height: 800,
-            alt: 'Not Another Weather Tab w Harbinie nocą: gwiazdy, księżyc, gruby szron i otwarte ustawienia nieba',
+            alt: 'Not Another Weather Tab w Harbinie nocą: gwiazdy, księżyc, szron i otwarte ustawienia sceny',
             caption:
-              'Harbin nocą, −17 °C i bezchmurne niebo: gwiazdy, księżyc w swojej fazie, gruby szron na szybie i otwarte ustawienia nieba.',
+              'Harbin nocą przy bezchmurnym niebie: gwiazdy, księżyc w swojej fazie, szron na szybie i otwarte ustawienia sceny.',
           },
         ],
       },

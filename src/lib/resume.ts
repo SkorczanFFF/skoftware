@@ -6,7 +6,7 @@ import type { Dictionary, ProjectEntry } from '@/locale/types';
  * order. Every id must exist in both locales
  * (`__tests__/lib/resume.test.ts`).
  */
-export const RESUME_PROJECT_IDS = [6, 0, 1, 4, 2, 3];
+export const RESUME_PROJECT_IDS = [6, 1, 0, 4, 2, 3];
 
 export const resumeProjects = (t: Dictionary): ProjectEntry[] =>
   RESUME_PROJECT_IDS.map((id) => t.projects.find((p) => p.id === id)).filter(

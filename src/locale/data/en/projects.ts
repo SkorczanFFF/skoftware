@@ -16,6 +16,33 @@ export const projects: ProjectEntry[] = [
     git: 'https://github.com/SkorczanFFF/segregator',
   },
   {
+    id: 1,
+    pic: '/projects/another_weather_app.jpg',
+    pic2: '/projects/another_weather_tab.jpg',
+    title: 'AnotherWeather',
+    technos:
+      'React • React Three Fiber/Three.js • GLSL • TypeScript • Sass • Chrome Extension API • Open-Meteo API',
+    cvTechnos:
+      'React • React Three Fiber/Three.js • TypeScript • Chrome Extension API • Open-Meteo API',
+    description:
+      'AnotherWeather: a live 3D sky with volumetric clouds, computed from the forecast. Not Another Weather App: a website with the forecast for any city over that sky. Not Another Weather Tab: a browser extension with that sky, a search box and a compact forecast on every new tab.',
+    cvDescription:
+      'A live 3D sky computed from the weather forecast: volumetric clouds, the real sun and moon, rain and snow, on a custom engine that runs on an ordinary phone too. Two products share it: Not Another Weather App, a website with the forecast for any city, and Not Another Weather Tab, a browser extension that shows it on every new tab.',
+    live: 'https://www.yet-another-weather-app.skoftware.pl/',
+    liveLinks: [
+      {
+        href: 'https://www.yet-another-weather-app.skoftware.pl/',
+        label: 'app',
+      },
+      {
+        href: 'https://chromewebstore.google.com/detail/not-another-weather-tab/befmkaboakdbkgakmjlanpahconigdal',
+        label: 'tab',
+        liveLabel: 'Chrome Web Store',
+      },
+    ],
+    git: 'https://github.com/SkorczanFFF/AnotherWeather/',
+  },
+  {
     id: 0,
     pic: '/projects/bolones_autodrive.jpg',
     pic2: '/projects/bolones_autodrive_2.jpg',
@@ -25,31 +52,6 @@ export const projects: ProjectEntry[] = [
       'An 80s/synthwave-style 3D animation in the form of a coloring book, with real-time customization of colors and models in the scene via a built-in GUI. The Bolones (an FSO Polonez) and palm tree models were made in 3D Studio Max, the rest of the scene is generated procedurally. Three game modes and full touch support.',
     live: 'https://www.bolones-autodrive.skoftware.pl/',
     git: 'https://github.com/SkorczanFFF/Bolones-Autodrive',
-  },
-  {
-    id: 1,
-    pic: '/projects/yawa.jpg',
-    pic2: '/projects/another_weather_tab.jpg',
-    title: 'AnotherWeather',
-    // The CV keeps the app's entry until it is laid out for both.
-    cvTitle: 'Yet Another Weather App',
-    technos:
-      'React • React Three Fiber/Three.js • GLSL • TypeScript • Sass • Chrome Extension API • Open-Meteo API',
-    cvTechnos:
-      'React • React Three Fiber/Three.js • TypeScript • Sass • Open-Meteo API',
-    description:
-      'AnotherWeather: a live 3D sky with volumetric clouds, computed from the forecast. Yet Another Weather App: a website with the forecast for any city over that sky. Not Another Weather Tab: a browser extension with that sky, a search box and a compact forecast on every new tab.',
-    cvDescription:
-      'Weather apps are a dime a dozen, but this one is built differently. The background is a 3D scene with volumetric clouds that simulates the weather in real time from Open-Meteo data. The forecast is shown for a city selected via map, geolocation or entered city name. The same sky also runs on every new tab in Not Another Weather Tab, a browser extension: both share one 3D scene in a single monorepo.',
-    live: 'https://www.yet-another-weather-app.skoftware.pl/',
-    liveLinks: [
-      {
-        href: 'https://www.yet-another-weather-app.skoftware.pl/',
-        label: 'app',
-      },
-      { label: 'tab' },
-    ],
-    git: 'https://github.com/SkorczanFFF/AnotherWeather/',
   },
   {
     id: 4,

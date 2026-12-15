@@ -3,7 +3,13 @@ import Link from 'next/link';
 import React, { useId, useState } from 'react';
 
 import { caseStudyForProject, caseStudyHref } from '@/lib/caseStudies';
-import { ArticleIcon, GithubIcon, GlobalIcon } from '@/lib/shared/Icons';
+import { projectLiveLinks } from '@/lib/projectLinks';
+import {
+  ArticleIcon,
+  GithubIcon,
+  GlobalIcon,
+  StoreIcon,
+} from '@/lib/shared/Icons';
 
 import ExternalLink from '@/components/ui/ExternalLink';
 
@@ -45,11 +51,7 @@ function ProjectLinks({
 }) {
   const { t } = useLocale();
   const caseStudy = caseStudyForProject(t, project.id);
-  const liveLinks = (
-    project.liveLinks ?? [
-      { href: project.live, label: project.liveLabel ?? t.portfolioLiveDemo },
-    ]
-  ).filter((link): link is { href: string; label: string } => !!link.href);
+  const liveLinks = projectLiveLinks(project, t.portfolioLiveDemo);
   if (!project.git && !liveLinks.length && !caseStudy) return null;
   const iconClass = iconsOnly ? ICON_ONLY_CLASS : ICON_CLASS;
   const labelClass = `relative font-unica text-sm uppercase leading-none tracking-wider md:text-[15px] ${iconsOnly ? 'md:sr-only' : ''}`;
@@ -58,17 +60,20 @@ function ProjectLinks({
     <div
       className={`flex border-2 border-t-0 border-orange bg-primary-blue md:w-10 md:flex-col md:border-l-0 md:border-t-2 ${className}`}
     >
-      {liveLinks.map((link) => (
-        <ExternalLink
-          key={link.href}
-          href={link.href}
-          label={link.label}
-          className={LINK_CLASS}
-        >
-          <GlobalIcon className={iconClass} aria-hidden='true' />
-          <span className={labelClass}>{link.label}</span>
-        </ExternalLink>
-      ))}
+      {liveLinks.map((link) => {
+        const Icon = link.store ? StoreIcon : GlobalIcon;
+        return (
+          <ExternalLink
+            key={link.href}
+            href={link.href}
+            label={link.name}
+            className={LINK_CLASS}
+          >
+            <Icon className={iconClass} aria-hidden='true' />
+            <span className={labelClass}>{link.label}</span>
+          </ExternalLink>
+        );
+      })}
       {caseStudy && (
         <Link href={caseStudyHref(caseStudy.slug)} className={LINK_CLASS}>
           <ArticleIcon className={iconClass} aria-hidden='true' />

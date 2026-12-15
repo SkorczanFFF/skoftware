@@ -46,6 +46,7 @@ import { LiaCookieBiteSolid } from 'react-icons/lia';
 import {
   SiAutodesk,
   SiBitbucket,
+  SiChromewebstore,
   SiFigma,
   SiFirebase,
   SiGithubactions,
@@ -86,6 +87,7 @@ export type IconType = React.FC<React.SVGProps<SVGSVGElement>>;
 export const GithubIcon = BsGithub as IconType;
 export const LinkedinIcon = BsLinkedin as IconType;
 export const GlobalIcon = AiOutlineGlobal as IconType;
+export const StoreIcon = SiChromewebstore as IconType;
 export const GlobeIcon = BsGlobe2 as IconType;
 export const MailIcon = AiFillMail as IconType;
 export const CallIcon = IoCallSharp as IconType;

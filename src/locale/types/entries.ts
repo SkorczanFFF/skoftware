@@ -13,8 +13,6 @@ export type ProjectEntry = {
   /** Optional second screenshot. */
   pic2?: string;
   title: string;
-  /** The name on the CV; falls back to `title`. */
-  cvTitle?: string;
   /** Shorter name for the portfolio rail. */
   navTitle?: string;
   technos: string;
@@ -27,8 +25,11 @@ export type ProjectEntry = {
   git: string;
   /** Overrides `portfolioLiveDemo` for the live link label (e.g. Chrome Web Store). */
   liveLabel?: string;
-  /** Portfolio only: replaces `live` with several labelled links; one without `href` is hidden. */
-  liveLinks?: { href?: string; label: string }[];
+  /**
+   * Replaces `live` with several labelled links, in the portfolio and on the CV; one without `href` is hidden.
+   * The CV names each by what it is, its `liveLabel` or the demo's word, then its `label`: "web demo (app)".
+   */
+  liveLinks?: { href?: string; label: string; liveLabel?: string }[];
   /** Whether to hide this project from the portfolio section. */
   resumeOnly?: boolean;
 };
@@ -112,7 +113,12 @@ export type CaseStudyEntry = {
   /** Labels; those present in `techIconMap` get their icon. */
   stack: string[];
   cover?: CaseStudyImage;
-  links?: { live?: string; liveLabel?: string; git?: string };
+  links?: {
+    live?: string;
+    liveLabel?: string;
+    git?: string;
+    store?: { href: string; label: string };
+  };
   /** `ProjectEntry.id` whose portfolio panel links here. */
   projectId?: number;
   /** `ServiceEntry.slug` whose card links here. */

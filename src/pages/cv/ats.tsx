@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import React from 'react';
 
+import { projectLiveLinks } from '@/lib/projectLinks';
 import { resumeProjects } from '@/lib/resume';
 import { resumeTechList } from '@/lib/shared/techMap';
 import { COMPANY_FOUNDER, SITE_DOMAIN, SITE_URL, SOCIALS } from '@/lib/site';
@@ -114,7 +115,7 @@ export default function AtsCv(): React.JSX.Element {
             {resumeProjects(t).map((project) => (
               <div key={project.id} className='mb-2'>
                 <h3 className='font-grotesk text-[12px] font-bold'>
-                  {(project.cvTitle ?? project.title).replace(/^★ /, '')}
+                  {project.title.replace(/^★ /, '')}
                 </h3>
                 <p>
                   {(project.cvTechnos ?? project.technos)
@@ -123,9 +124,19 @@ export default function AtsCv(): React.JSX.Element {
                 </p>
                 <p>{project.cvDescription ?? project.description}</p>
                 <p>
-                  {project.git && <a href={project.git}>{project.git}</a>}
-                  {project.git && project.live && ' | '}
-                  {project.live && <a href={project.live}>{project.live}</a>}
+                  {[
+                    project.git,
+                    ...projectLiveLinks(project, t.resumeDemo).map(
+                      (link) => link.href,
+                    ),
+                  ]
+                    .filter(Boolean)
+                    .map((href, i) => (
+                      <React.Fragment key={href}>
+                        {i > 0 && ' | '}
+                        <a href={href}>{href}</a>
+                      </React.Fragment>
+                    ))}
                 </p>
               </div>
             ))}

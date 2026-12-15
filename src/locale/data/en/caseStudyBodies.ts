@@ -97,7 +97,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
     problem: [
       {
         type: 'p',
-        text: 'Yet Another Weather App started in 2022 as an ordinary weather app. I wanted its background to be more than decoration: it should show the sky that is really over the chosen place. If the forecast says low, thick cloud and a thunderstorm, the screen should show a heavy grey sky with lightning, not a pretty animation of a sun.',
+        text: 'Not Another Weather App started in 2022 as an ordinary weather app, then called Yet Another Weather App. I wanted its background to be more than decoration: it should show the sky that is really over the chosen place. If the forecast says low, thick cloud and a thunderstorm, the screen should show a heavy grey sky with lightning, not a pretty animation of a sun.',
       },
       {
         type: 'p',
@@ -117,7 +117,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       {
         type: 'list',
         items: [
-          'Yet Another Weather App: a website with the full forecast (now, the next 24 hours and the week), city search, a map and the phone’s location.',
+          'Not Another Weather App: a website with the full forecast (now, the next 24 hours and the week), city search, a map and the phone’s location.',
           'Not Another Weather Tab: a Chrome extension with the same sky on every new tab, a search box first, the weather now and a short forecast.',
           'Shared parts: the weather data (downloading it, finding places, descriptions in 33 languages), the 3D sky and a common look (glass panels, buttons, settings).',
         ],
@@ -236,7 +236,7 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
       },
       {
         type: 'p',
-        text: 'Since December 2026 the same sky also runs in Not Another Weather Tab; the extension will soon be in the Chrome Web Store. Here it is on one day, 14 December 2026, with each place’s real weather:',
+        text: 'Since December 2026 the same sky also runs in Not Another Weather Tab, an extension in the Chrome Web Store. Here it is on one day, 15 December 2026, with each place’s real weather:',
       },
       {
         type: 'gallery',
@@ -247,39 +247,39 @@ export const caseStudyBodies: Record<string, CaseStudyBody> = {
             height: 800,
             alt: 'Not Another Weather Tab over Arusha: pink clouds at sunset, the weather, the search box and the next hours',
             caption:
-              'Arusha, with the sky set to sunset: clouds lit pink from below, thin high streaks and a pale moon.',
+              'Arusha, with the sky set to sunset: clouds lit pink from below and the sun on the horizon.',
           },
           {
             src: '/case-studies/anotherweather/tab-en-2.jpg',
             width: 1280,
             height: 800,
-            alt: 'Not Another Weather Tab over Gaborone by day, with sunbeams through the clouds',
+            alt: 'Not Another Weather Tab over Marrakesh in the morning, with sunbeams through the clouds',
             caption:
-              'Gaborone by day: sunbeams through the gaps between the clouds.',
+              'Marrakesh in the morning: sunbeams through the gaps between the clouds.',
           },
           {
             src: '/case-studies/anotherweather/tab-en-3.jpg',
             width: 1280,
             height: 800,
-            alt: 'Not Another Weather Tab in Geilo: snow falling from a grey sky, frost on the edges of the window',
+            alt: 'Not Another Weather Tab in Kiruna: snow falling from a grey sky, frost on the edges of the window',
             caption:
-              'Geilo, −7 °C and snow: flakes under a grey sky, frost creeping in from the edges of the window.',
+              'Kiruna in the polar night, −12 °C and snow: flakes under a grey sky, frost creeping in from the edges of the window.',
           },
           {
             src: '/case-studies/anotherweather/tab-en-4.jpg',
             width: 1280,
             height: 800,
-            alt: 'Not Another Weather Tab in Asheville: slanting heavy rain and the week’s forecast',
+            alt: 'Not Another Weather Tab in Iloilo City at night: drizzle under moonlit clouds and the week’s forecast',
             caption:
-              'Asheville in heavy rain: slanting drops, and the forecast switched to the week.',
+              'Iloilo City at night: light drizzle under moonlit clouds, stars in the gaps, and the forecast switched to the week.',
           },
           {
             src: '/case-studies/anotherweather/tab-en-5.jpg',
             width: 1280,
             height: 800,
-            alt: 'Not Another Weather Tab in Harbin at night: stars, the moon, thick frost and the sky settings open',
+            alt: 'Not Another Weather Tab in Harbin at night: stars, the moon, frost and the scene settings open',
             caption:
-              'Harbin at night, −17 °C and a clear sky: stars, the moon in its phase, thick frost on the window and the sky settings open.',
+              'Harbin at night under a clear sky: stars, the moon in its phase, frost on the window and the scene settings open.',
           },
         ],
       },

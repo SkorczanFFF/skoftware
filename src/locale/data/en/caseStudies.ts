@@ -42,7 +42,7 @@ export const caseStudies: CaseStudyEntry[] = [
     slug: 'anotherweather',
     title: 'AnotherWeather: a sky computed from the forecast',
     summary:
-      'AnotherWeather: the sky as it really is over a place, its clouds built from the forecast by a custom 3D engine that runs smoothly on an ordinary phone too. The website Yet Another Weather App shows it behind the full forecast, the extension Not Another Weather Tab on every new tab, with a search box and a compact forecast.',
+      'AnotherWeather: the sky as it really is over a place, its clouds built from the forecast by a custom 3D engine that runs smoothly on an ordinary phone too. The website Not Another Weather App shows it behind the full forecast, the extension Not Another Weather Tab on every new tab, with a search box and a compact forecast.',
     kind: 'personal',
     year: '2022–2026',
     role: 'Author: concept, 3D graphics, weather model, interface',
@@ -58,14 +58,18 @@ export const caseStudies: CaseStudyEntry[] = [
       'Open-Meteo',
     ],
     cover: {
-      src: '/projects/yawa.jpg',
+      src: '/projects/another_weather_app.jpg',
       width: 1920,
       height: 1080,
-      alt: 'Yet Another Weather App: the forecast for Halifax over a 3D sky at sunrise',
+      alt: 'Not Another Weather App: the forecast for Istanbul over a 3D sky at sunset',
     },
     links: {
       live: 'https://www.yet-another-weather-app.skoftware.pl/',
       git: 'https://github.com/SkorczanFFF/AnotherWeather/',
+      store: {
+        href: 'https://chromewebstore.google.com/detail/not-another-weather-tab/befmkaboakdbkgakmjlanpahconigdal',
+        label: 'Chrome Web Store',
+      },
     },
     projectId: 1,
     serviceSlug: '3d-webgl',

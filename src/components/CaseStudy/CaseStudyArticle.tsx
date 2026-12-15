@@ -98,33 +98,44 @@ export default function CaseStudyArticle({ entry, body, prev, next }: Props) {
                 })}
               </dd>
             </div>
-            {entry.links && (entry.links.git || entry.links.live) && (
-              <div className='col-span-2'>
-                <dt className={META_LABEL}>{t.caseStudyLinksLabel}</dt>
-                <dd className='mt-2 flex flex-wrap gap-5'>
-                  {entry.links.git && (
-                    <ExternalLink
-                      href={entry.links.git}
-                      label={t.caseStudyRepo}
-                      className='flex items-center gap-2 text-sm text-orange-bright transition-colors duration-150 hover:text-white'
-                    >
-                      <GithubIcon className='text-lg' aria-hidden='true' />
-                      {t.caseStudyRepo}
-                    </ExternalLink>
-                  )}
-                  {entry.links.live && (
-                    <ExternalLink
-                      href={entry.links.live}
-                      label={entry.links.liveLabel ?? t.caseStudyLive}
-                      className='flex items-center gap-2 text-sm text-orange-bright transition-colors duration-150 hover:text-white'
-                    >
-                      <GlobalIcon className='text-lg' aria-hidden='true' />
-                      {entry.links.liveLabel ?? t.caseStudyLive}
-                    </ExternalLink>
-                  )}
-                </dd>
-              </div>
-            )}
+            {entry.links &&
+              (entry.links.git || entry.links.live || entry.links.store) && (
+                <div className='col-span-2'>
+                  <dt className={META_LABEL}>{t.caseStudyLinksLabel}</dt>
+                  <dd className='mt-2 flex flex-wrap gap-5'>
+                    {entry.links.git && (
+                      <ExternalLink
+                        href={entry.links.git}
+                        label={t.caseStudyRepo}
+                        className='flex items-center gap-2 text-sm text-orange-bright transition-colors duration-150 hover:text-white'
+                      >
+                        <GithubIcon className='text-lg' aria-hidden='true' />
+                        {t.caseStudyRepo}
+                      </ExternalLink>
+                    )}
+                    {entry.links.live && (
+                      <ExternalLink
+                        href={entry.links.live}
+                        label={entry.links.liveLabel ?? t.caseStudyLive}
+                        className='flex items-center gap-2 text-sm text-orange-bright transition-colors duration-150 hover:text-white'
+                      >
+                        <GlobalIcon className='text-lg' aria-hidden='true' />
+                        {entry.links.liveLabel ?? t.caseStudyLive}
+                      </ExternalLink>
+                    )}
+                    {entry.links.store && (
+                      <ExternalLink
+                        href={entry.links.store.href}
+                        label={entry.links.store.label}
+                        className='flex items-center gap-2 text-sm text-orange-bright transition-colors duration-150 hover:text-white'
+                      >
+                        <GlobalIcon className='text-lg' aria-hidden='true' />
+                        {entry.links.store.label}
+                      </ExternalLink>
+                    )}
+                  </dd>
+                </div>
+              )}
           </dl>
         </div>
       </header>

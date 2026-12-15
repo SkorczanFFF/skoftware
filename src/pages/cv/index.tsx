@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import React, { useEffect, useRef, useState } from 'react';
 
+import { projectLiveLinks } from '@/lib/projectLinks';
 import { resumeProjects } from '@/lib/resume';
 import {
   CallIcon,
@@ -402,7 +403,7 @@ export default function CV(): React.JSX.Element {
                       <div key={project.id}>
                         <div className='flex items-baseline justify-between'>
                           <p className='text-[11px] font-bold text-primary-blue'>
-                            {project.cvTitle ?? project.title}
+                            {project.title}
                           </p>
                           <p className='text-[9px] text-primary-blue/50'>
                             {project.cvTechnos ?? project.technos}
@@ -424,16 +425,19 @@ export default function CV(): React.JSX.Element {
                                 {t.resumeRepo}
                               </a>
                             )}
-                            {project.live && (
-                              <a
-                                href={project.live}
-                                target='_blank'
-                                rel='noreferrer'
-                                className='flex items-center gap-[2px] hover:text-primary-blue'
-                              >
-                                <GlobalIcon className='text-[8px]' />
-                                {project.liveLabel || t.resumeDemo}
-                              </a>
+                            {projectLiveLinks(project, t.resumeDemo).map(
+                              (link) => (
+                                <a
+                                  key={link.href}
+                                  href={link.href}
+                                  target='_blank'
+                                  rel='noreferrer'
+                                  className='flex items-center gap-[2px] hover:text-primary-blue'
+                                >
+                                  <GlobalIcon className='text-[8px]' />
+                                  {link.name}
+                                </a>
+                              ),
                             )}
                           </div>
                         )}

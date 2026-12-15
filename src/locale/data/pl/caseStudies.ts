@@ -42,7 +42,7 @@ export const caseStudies: CaseStudyEntry[] = [
     slug: 'anotherweather',
     title: 'AnotherWeather: niebo policzone z prognozy pogody',
     summary:
-      'AnotherWeather: niebo takie, jakie jest nad danym miejscem, z chmurami liczonymi z prognozy przez własny silnik 3D, który działa płynnie także na zwykłym telefonie. Strona Yet Another Weather App pokazuje je za pełną prognozą, rozszerzenie Not Another Weather Tab na każdej nowej karcie, z wyszukiwarką i skróconą prognozą.',
+      'AnotherWeather: niebo takie, jakie jest nad danym miejscem, z chmurami liczonymi z prognozy przez własny silnik 3D, który działa płynnie także na zwykłym telefonie. Strona Not Another Weather App pokazuje je za pełną prognozą, rozszerzenie Not Another Weather Tab na każdej nowej karcie, z wyszukiwarką i skróconą prognozą.',
     kind: 'personal',
     year: '2022–2026',
     role: 'Autor: koncepcja, grafika 3D, model pogody, interfejs',
@@ -58,14 +58,18 @@ export const caseStudies: CaseStudyEntry[] = [
       'Open-Meteo',
     ],
     cover: {
-      src: '/projects/yawa.jpg',
+      src: '/projects/another_weather_app.jpg',
       width: 1920,
       height: 1080,
-      alt: 'Yet Another Weather App: prognoza dla Halifaksu na tle nieba 3D o wschodzie słońca',
+      alt: 'Not Another Weather App: prognoza dla Stambułu na tle nieba 3D o zachodzie słońca',
     },
     links: {
       live: 'https://www.yet-another-weather-app.skoftware.pl/',
       git: 'https://github.com/SkorczanFFF/AnotherWeather/',
+      store: {
+        href: 'https://chromewebstore.google.com/detail/not-another-weather-tab/befmkaboakdbkgakmjlanpahconigdal',
+        label: 'Chrome Web Store',
+      },
     },
     projectId: 1,
     serviceSlug: '3d-webgl',
