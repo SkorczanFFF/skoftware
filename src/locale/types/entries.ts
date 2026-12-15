@@ -34,6 +34,16 @@ export type ProjectEntry = {
   resumeOnly?: boolean;
 };
 
+/** A smaller project on the portfolio's last panel: a few lines and its links, no screenshot. */
+export type SideProjectEntry = {
+  title: string;
+  description: string;
+  technos: string;
+  git: string;
+  /** A download or a demo, beside the repo. */
+  link?: { href: string; label: string; kind: 'download' | 'live' };
+};
+
 export type ServiceEntry = {
   /** Stable id, identical in PL and EN. */
   slug: string;

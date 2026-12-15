@@ -3,6 +3,7 @@ import type {
   ProcessStep,
   ProjectEntry,
   ServiceEntry,
+  SideProjectEntry,
 } from './entries';
 
 /**
@@ -45,4 +46,9 @@ export type MarketingStrings = {
   portfolioMore: string;
   portfolioLess: string;
   projects: ProjectEntry[];
+  /** The last panel: smaller projects, then every repository on GitHub. */
+  portfolioOtherTitle: string;
+  portfolioOtherIntro: string;
+  portfolioOtherAll: string;
+  sideProjects: SideProjectEntry[];
 };

@@ -5,6 +5,7 @@ import {
   AiFillFilePdf,
   AiFillMail,
   AiFillPrinter,
+  AiOutlineDownload,
   AiOutlineGlobal,
 } from 'react-icons/ai';
 import {
@@ -88,6 +89,7 @@ export const GithubIcon = BsGithub as IconType;
 export const LinkedinIcon = BsLinkedin as IconType;
 export const GlobalIcon = AiOutlineGlobal as IconType;
 export const StoreIcon = SiChromewebstore as IconType;
+export const DownloadIcon = AiOutlineDownload as IconType;
 export const GlobeIcon = BsGlobe2 as IconType;
 export const MailIcon = AiFillMail as IconType;
 export const CallIcon = IoCallSharp as IconType;

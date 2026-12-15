@@ -39,7 +39,9 @@ export const fillSiteFacts = (text: string) =>
     .replaceAll('{email}', CONTACT_EMAIL)
     .replaceAll('{vatId}', VAT_NUMBER);
 
+export const GITHUB_URL = 'https://github.com/SkorczanFFF';
+
 export const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mskorus/' },
-  { label: 'GitHub', href: 'https://github.com/SkorczanFFF' },
+  { label: 'GitHub', href: GITHUB_URL },
 ] as const;

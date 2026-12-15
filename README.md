@@ -55,7 +55,7 @@ Sections, top to bottom: Hero → Services → Process → TechStrip → Why me 
 - **Why me** — trust block: one contractor from idea to maintenance.
 - **Case studies** — the proof under that claim: one row per published write-up, linking to its page (see below).
 - **FAQ** — question tiles; one answer at a time opens across the grid between two rows; answers ship in the HTML and mirror into `FAQPage` JSON-LD.
-- **Portfolio** — pinned horizontal scroll on desktop with per-panel entrance/exit animations, vertical fade-in on mobile; hover swaps to a second screenshot. Panels with a case study carry a third link to it.
+- **Portfolio** — pinned horizontal scroll on desktop with per-panel entrance/exit animations, vertical fade-in on mobile; hover swaps to a second screenshot. Panels with a case study carry a third link to it. The last panel, More projects, lists smaller tools without screenshots (CapCam, CountryAim, Screen Manager) and links every repository on GitHub.
 - **Footer** — direct contact, socials, CV links, NIP / VAT invoicing note, and a heading that cycles through "let's talk" in five languages.
 
 ### Case studies

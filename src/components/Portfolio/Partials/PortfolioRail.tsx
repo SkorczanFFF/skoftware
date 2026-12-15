@@ -1,11 +1,11 @@
 import React, { useRef } from 'react';
 
 import { useLocale } from '@/locale/LocaleContext';
-import type { ProjectEntry } from '@/locale/types';
 
 interface PortfolioRailProps {
   ref: React.Ref<HTMLElement>;
-  projects: ProjectEntry[];
+  /** One per panel, in order. */
+  names: string[];
   active: number | null;
   onSelect: (index: number) => void;
 }
@@ -19,13 +19,13 @@ const KEY_STEP: Record<string, (i: number, last: number) => number> = {
 
 export default function PortfolioRail({
   ref,
-  projects,
+  names,
   active,
   onSelect,
 }: PortfolioRailProps): React.JSX.Element {
   const { t } = useLocale();
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
-  const last = projects.length - 1;
+  const last = names.length - 1;
   const current = active ?? 0;
 
   const onKeyDown = (event: React.KeyboardEvent, index: number) => {
@@ -47,11 +47,11 @@ export default function PortfolioRail({
       <ol
         className='grid items-end'
         style={{
-          gridTemplateColumns: `repeat(${projects.length}, minmax(0, 1fr))`,
+          gridTemplateColumns: `repeat(${names.length}, minmax(0, 1fr))`,
         }}
       >
-        {projects.map((project, index) => (
-          <li key={project.id} className='flex justify-center'>
+        {names.map((name, index) => (
+          <li key={name} className='flex justify-center'>
             <button
               ref={(el) => {
                 buttons.current[index] = el;
@@ -61,9 +61,9 @@ export default function PortfolioRail({
               aria-current={index === active ? 'true' : undefined}
               onClick={() => onSelect(index)}
               onKeyDown={(event) => onKeyDown(event, index)}
-              className='font-unica cursor-pointer px-1 pb-3 text-center text-sm uppercase leading-tight tracking-wide text-balance text-white/45 transition-colors duration-200 hover:text-white/80 focus-visible:text-white aria-[current=true]:text-white lg:text-base'
+              className='font-unica cursor-pointer px-1 pb-3 text-center text-xs uppercase leading-tight tracking-wide text-balance text-white/45 transition-colors duration-200 hover:text-white/80 focus-visible:text-white aria-[current=true]:text-white lg:text-base'
             >
-              {project.navTitle ?? project.title}
+              {name}
             </button>
           </li>
         ))}
@@ -73,15 +73,15 @@ export default function PortfolioRail({
       <div
         aria-hidden='true'
         className='relative h-0.5 bg-white/15'
-        style={{ marginInline: `calc(100% / ${projects.length * 2})` }}
+        style={{ marginInline: `calc(100% / ${names.length * 2})` }}
       >
         <span
           className='absolute inset-0 origin-left bg-linear-to-r from-raspberry-bright to-orange-bright'
           style={{ transform: 'scaleX(var(--progress))' }}
         />
-        {projects.map((project, index) => (
+        {names.map((name, index) => (
           <span
-            key={project.id}
+            key={name}
             className={`absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rotate-45 transition-colors duration-200 ${
               active !== null && index <= active
                 ? 'bg-orange-bright'

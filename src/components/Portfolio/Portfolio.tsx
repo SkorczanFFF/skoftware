@@ -10,6 +10,7 @@ import SectionTitle from '@/components/ui/SectionTitle';
 
 import { useLocale } from '@/locale/LocaleContext';
 
+import PortfolioOtherProjects from './Partials/PortfolioOtherProjects';
 import PortfolioProjectItem from './Partials/PortfolioProjectItem';
 import PortfolioRail from './Partials/PortfolioRail';
 
@@ -25,6 +26,13 @@ export default function Portfolio(): React.JSX.Element {
   const short = isShortViewport(vh);
 
   const projects = t.projects.filter((p) => !p.resumeOnly);
+  // The smaller projects' panel comes last.
+  const names = [
+    ...projects.map((p) => p.navTitle ?? p.title),
+    t.portfolioOtherTitle,
+  ];
+  const panelClass =
+    'project-panel mobile-fade flex w-full shrink-0 items-center justify-center px-5 py-10 md:w-[var(--panel-w)] md:pb-20 md:pt-12';
 
   const goTo = usePortfolioScroll(sectionRef, trackRef, {
     onActive: setActive,
@@ -64,7 +72,7 @@ export default function Portfolio(): React.JSX.Element {
       {/* Before the track so Tab reaches the rail first. */}
       <PortfolioRail
         ref={railRef}
-        projects={projects}
+        names={names}
         active={active}
         onSelect={goTo}
       />
@@ -74,23 +82,26 @@ export default function Portfolio(): React.JSX.Element {
         role='list'
         className='flex h-auto w-full flex-col text-white will-change-transform md:h-full md:flex-row md:flex-nowrap'
       >
-        {projects.map((project, index, arr) => {
-          const inert = active !== null && index !== active;
-          return (
-            <div
-              key={project.id}
-              role='listitem'
-              className={`project-panel mobile-fade flex w-full shrink-0 items-center justify-center px-5 py-10 md:w-[var(--panel-w)] md:px-[125px] md:pb-20 md:pt-12 ${index === 0 ? 'md:ml-[calc(50vw-(var(--panel-w)/2))]' : ''}`}
-            >
-              <PortfolioProjectItem
-                project={project}
-                isLast={index === arr.length - 1}
-                short={short}
-                inert={inert}
-              />
-            </div>
-          );
-        })}
+        {projects.map((project, index) => (
+          <div
+            key={project.id}
+            role='listitem'
+            className={`${panelClass} md:px-[125px] ${index === 0 ? 'md:ml-[calc(50vw-(var(--panel-w)/2))]' : ''}`}
+          >
+            <PortfolioProjectItem
+              project={project}
+              short={short}
+              inert={active !== null && index !== active}
+            />
+          </div>
+        ))}
+        {/* No link tabs beside it: its list takes more of the panel's width. */}
+        <div role='listitem' className={`${panelClass} md:px-[60px]`}>
+          <PortfolioOtherProjects
+            short={short}
+            inert={active !== null && active !== projects.length}
+          />
+        </div>
 
         {/* Spacer — ensures last panel can scroll to center */}
         <div className='hidden shrink-0 md:block md:w-[calc(50vw-(var(--panel-w)/2))]' />

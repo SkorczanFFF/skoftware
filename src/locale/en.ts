@@ -2,7 +2,13 @@ import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from '@/lib/site';
 
 import type { Dictionary } from '@/locale/types';
 
-import { caseStudies, experiences, projects, services } from './data/en';
+import {
+  caseStudies,
+  experiences,
+  projects,
+  services,
+  sideProjects,
+} from './data/en';
 
 export const en: Dictionary = {
   seoTitle:
@@ -126,6 +132,10 @@ export const en: Dictionary = {
   portfolioMore: 'Show full description',
   portfolioLess: 'Collapse description',
   projects,
+  portfolioOtherTitle: 'More projects',
+  portfolioOtherIntro: 'Smaller tools, made for my own use.',
+  portfolioOtherAll: 'All repositories on GitHub',
+  sideProjects,
 
   navCaseStudies: 'Case studies',
   caseStudiesSectionTitle: 'CASE STUDIES',

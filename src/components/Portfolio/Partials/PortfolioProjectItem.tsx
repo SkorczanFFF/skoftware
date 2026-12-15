@@ -24,7 +24,6 @@ const SHOT_SIZES = '(min-width: 768px) 95vh, 100vw';
 
 interface PortfolioProjectItemProps {
   project: ProjectEntry;
-  isLast?: boolean;
   short?: boolean;
   inert?: boolean;
 }
@@ -140,7 +139,6 @@ function ViewSwitch({
 
 export default function PortfolioProjectItem({
   project,
-  isLast,
   short,
   inert,
 }: PortfolioProjectItemProps): React.JSX.Element {
@@ -157,7 +155,7 @@ export default function PortfolioProjectItem({
   return (
     <article
       inert={inert}
-      className={`flex w-full flex-col md:grid md:max-w-[calc(var(--panel-w)-250px)] md:grid-cols-[minmax(0,1fr)_0] ${isLast ? 'pb-[80px] md:pb-0' : ''}`}
+      className='flex w-full flex-col md:grid md:max-w-[calc(var(--panel-w)-250px)] md:grid-cols-[minmax(0,1fr)_0]'
     >
       <div className='order-3 mt-4 flex items-center justify-between gap-4 md:col-start-1 md:row-start-1 md:mt-0 md:items-end'>
         <h3

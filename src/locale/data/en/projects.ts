@@ -1,6 +1,6 @@
 import { SITE_URL } from '@/lib/site';
 
-import type { ProjectEntry } from '@/locale/types';
+import type { ProjectEntry, SideProjectEntry } from '@/locale/types';
 
 export const projects: ProjectEntry[] = [
   {
@@ -88,5 +88,40 @@ export const projects: ProjectEntry[] = [
       'My portfolio website — a playground for web experiments. Features a 3D scene built in React Three Fiber, transitions and animations in GSAP, and i18n for multilingual support. Also includes a built-in web version of my resume in Polish and English. A project in constant evolution, probably never leaving "WIP" status.',
     live: SITE_URL,
     git: 'https://github.com/SkorczanFFF/skoftware',
+  },
+];
+
+export const sideProjects: SideProjectEntry[] = [
+  {
+    title: 'CapCam',
+    description:
+      'An Android phone on a cap or helmet as a head tracker for racing games with TrackIR support. The gyroscope measures where you look and the app sends it over Wi-Fi to opentrack on the PC. No camera, no IR LEDs.',
+    technos: 'Kotlin • Android • UDP • opentrack',
+    git: 'https://github.com/SkorczanFFF/capcam',
+    link: {
+      href: 'https://github.com/SkorczanFFF/capcam/releases/latest',
+      label: 'download',
+      kind: 'download',
+    },
+  },
+  {
+    title: 'CountryAim',
+    description:
+      "Scan a barcode with the phone's camera and see which GS1 organisation issued it (the country of registration, not of production), then the product's name and, where someone added it, its real origin from Open Food Facts. All in the browser, no account, no backend. Work in progress.",
+    technos:
+      'TypeScript • React • Vite • PWA • BarcodeDetector • Open Food Facts API',
+    git: 'https://github.com/SkorczanFFF/CountryAim',
+    link: {
+      href: 'https://country-aim.vercel.app',
+      label: 'live demo',
+      kind: 'live',
+    },
+  },
+  {
+    title: 'Screen Manager',
+    description:
+      'One click switches Windows between the desk monitors and a TV, and the sound follows the picture: to the TV in TV mode, back to the desk speakers or headphones afterwards.',
+    technos: 'PowerShell • Windows CCD API',
+    git: 'https://github.com/SkorczanFFF/screen-manager',
   },
 ];

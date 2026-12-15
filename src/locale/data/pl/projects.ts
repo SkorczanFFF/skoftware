@@ -1,6 +1,6 @@
 import { SITE_URL } from '@/lib/site';
 
-import type { ProjectEntry } from '@/locale/types';
+import type { ProjectEntry, SideProjectEntry } from '@/locale/types';
 
 export const projects: ProjectEntry[] = [
   {
@@ -90,5 +90,40 @@ export const projects: ProjectEntry[] = [
       'Moja strona portfolio — poligon do eksperymentów webowych. Zawiera scenę 3D stworzoną w React Three Fiber, przejścia i animacje w GSAP oraz i18n do obsługi wielojęzyczności. Wyposażona w webową wersję CV (HTML i CSS) w języku polskim i angielskim. Projekt nieustannie ewoluujący, prawdopodobnie nigdy nie wyjdzie z fazy "WIP".',
     live: SITE_URL,
     git: 'https://github.com/SkorczanFFF/skoftware',
+  },
+];
+
+export const sideProjects: SideProjectEntry[] = [
+  {
+    title: 'CapCam',
+    description:
+      'Telefon z Androidem na czapce lub kasku jako śledzenie ruchów głowy w grach wyścigowych z obsługą TrackIR. Żyroskop mierzy, gdzie patrzysz, a aplikacja wysyła to przez Wi-Fi do opentrack na komputerze. Bez kamery i diod IR.',
+    technos: 'Kotlin • Android • UDP • opentrack',
+    git: 'https://github.com/SkorczanFFF/capcam',
+    link: {
+      href: 'https://github.com/SkorczanFFF/capcam/releases/latest',
+      label: 'pobierz',
+      kind: 'download',
+    },
+  },
+  {
+    title: 'CountryAim',
+    description:
+      'Kod kreskowy zeskanowany aparatem telefonu: która organizacja GS1 go wydała (kraj rejestracji, nie produkcji), a z Open Food Facts nazwa produktu i, jeśli ktoś je wpisał, prawdziwe pochodzenie. W całości w przeglądarce, bez konta i serwera. W trakcie prac.',
+    technos:
+      'TypeScript • React • Vite • PWA • BarcodeDetector • Open Food Facts API',
+    git: 'https://github.com/SkorczanFFF/CountryAim',
+    link: {
+      href: 'https://country-aim.vercel.app',
+      label: 'demo',
+      kind: 'live',
+    },
+  },
+  {
+    title: 'Screen Manager',
+    description:
+      'Jedno kliknięcie przełącza Windows między monitorami przy biurku a telewizorem, a dźwięk idzie za obrazem: na telewizor w trybie TV, z powrotem na głośniki lub słuchawki przy biurku.',
+    technos: 'PowerShell • Windows CCD API',
+    git: 'https://github.com/SkorczanFFF/screen-manager',
   },
 ];
