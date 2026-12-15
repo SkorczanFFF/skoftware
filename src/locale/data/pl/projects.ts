@@ -45,7 +45,7 @@ export const projects: ProjectEntry[] = [
   {
     id: 0,
     pic: '/projects/bolones_autodrive.jpg',
-    pic2: '/projects/bolones_autodrive_2.jpg',
+    pic2: '/projects/bolones_autodrive_crash.jpg',
     title: 'BOLONES AUTODRIVE',
     technos: 'JavaScript • Three.js • Rapier • 3D Studio Max',
     description:
