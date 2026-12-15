@@ -41,6 +41,12 @@ const printsWithOwnMargins = (): boolean =>
   /AppleWebKit/.test(navigator.userAgent) &&
   !/Chrome\/|Chromium\/|Android/.test(navigator.userAgent);
 
+/** Polish typesetting: a one-letter word never ends a line, a dash never starts one. */
+const keepTogether = (text: string): string =>
+  text
+    .replace(/(?<=(?:^|\s)[aiouwzAIOUWZ]) /g, ' ')
+    .replace(/ –/g, ' –');
+
 export default function CV(): React.JSX.Element {
   const { locale, t } = useLocale();
   const pdfHref = `/Maciej-Skorus-CV-${locale.toUpperCase()}.pdf`;
@@ -346,7 +352,7 @@ export default function CV(): React.JSX.Element {
                     {t.resumeHeaderAbout}
                   </h2>
                   <p className='text-[9px] leading-[12px] text-primary-blue/80 mb-2 text-justify'>
-                    {t.resumeAboutMe}
+                    {keepTogether(t.resumeAboutMe)}
                   </p>
 
                   {/* Experience */}
@@ -386,7 +392,7 @@ export default function CV(): React.JSX.Element {
                               key={i}
                               className='text-[9px] leading-[11px] text-primary-blue/80 text-justify'
                             >
-                              {duty}
+                              {keepTogether(duty)}
                             </li>
                           ))}
                         </ul>
@@ -410,7 +416,9 @@ export default function CV(): React.JSX.Element {
                           </p>
                         </div>
                         <p className='text-[9px] leading-[11px] text-primary-blue/80 mt-[1px] text-justify'>
-                          {project.cvDescription ?? project.description}
+                          {keepTogether(
+                            project.cvDescription ?? project.description,
+                          )}
                         </p>
                         {(project.git || project.live) && (
                           <div className='mt-[1px] flex gap-3 text-[8px] text-raspberry'>
@@ -447,7 +455,7 @@ export default function CV(): React.JSX.Element {
                 </div>
 
                 <p className='px-2 pb-1 text-[8.7px] leading-[8px] text-primary-blue/40 text-justify'>
-                  {t.resumeRodo}
+                  {keepTogether(t.resumeRodo)}
                 </p>
               </div>
             </div>
