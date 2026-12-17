@@ -6,10 +6,10 @@
  *   2. Run this script:   node scripts/generate-cv-pdf.mjs
  *
  * Outputs (in public/):
- *   Maciej-Skorus-CV-PL.pdf       the designed, two-column page (/cv)
+ *   Maciej-Skorus-CV-PL.pdf          the designed, two-column page (/cv)
  *   Maciej-Skorus-CV-EN.pdf
- *   Maciej-Skorus-CV-PL-ATS.pdf   the single-column, parser-first page (/cv/ats)
- *   Maciej-Skorus-CV-EN-ATS.pdf
+ *   Maciej-Skorus-CV-PL-Classic.pdf  the single-column, parser-first page (/cv/ats)
+ *   Maciej-Skorus-CV-EN-Classic.pdf
  *
  * Every file is tagged (structure tree from the DOM) and gets Title, Author,
  * Subject and Keywords metadata through pdf-lib — Chromium only writes Title.
@@ -207,7 +207,7 @@ async function generateDesigned(browser, locale) {
 /** The parser-first page: A4 with margins, as many pages as the text needs. */
 async function generateAts(browser, locale) {
   const L = locale.toUpperCase();
-  const title = `${AUTHOR} - CV (${L}, ATS)`;
+  const title = `${AUTHOR} - CV (${L})`;
   const { page, url } = await openPage(browser, locale, '/cv/ats', title);
 
   await isolate(page, '#ats-resume');
@@ -222,7 +222,7 @@ async function generateAts(browser, locale) {
     `,
   });
 
-  const outPath = resolve(OUT_DIR, `Maciej-Skorus-CV-${L}-ATS.pdf`);
+  const outPath = resolve(OUT_DIR, `Maciej-Skorus-CV-${L}-Classic.pdf`);
   await page.pdf({
     path: outPath,
     format: 'A4',
@@ -234,7 +234,7 @@ async function generateAts(browser, locale) {
 
   await stampMetadata(outPath, {
     title,
-    subject: `CV - Creative Fullstack Developer (${L}, ATS version)`,
+    subject: `CV - Creative Fullstack Developer (${L})`,
     locale,
   });
   console.log(`  ${locale} ATS: ${url} -> ${outPath}`);

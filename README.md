@@ -196,7 +196,7 @@ src/
 ├── types/                         # glsl and jest-dom declarations
 └── __tests__/                     # Jest (lib + locale)
 
-scripts/generate-cv-pdf.mjs        # Puppeteer → public/Maciej-Skorus-CV-{PL,EN}[-ATS].pdf, metadata via pdf-lib
+scripts/generate-cv-pdf.mjs        # Puppeteer → public/Maciej-Skorus-CV-{PL,EN}[-Classic].pdf, metadata via pdf-lib
 next-sitemap.config.js             # Sitemap with pl/en alternates, /cv excluded
 ```
 
