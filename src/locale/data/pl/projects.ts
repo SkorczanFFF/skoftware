@@ -54,6 +54,18 @@ export const projects: ProjectEntry[] = [
     git: 'https://github.com/SkorczanFFF/Bolones-Autodrive',
   },
   {
+    id: 7,
+    pic: '/projects/ac-2137.jpg',
+    pic2: '/projects/ac-2137_2.jpg',
+    title: 'AC-2137',
+    technos:
+      'JavaScript • Three.js • GLSL • Rapier • Web Audio API • Vite • Claude Code',
+    description:
+      'Zostań strzelcem samolotu wsparcia i pomóż swoim przetrwać noc! Masz trzy działa i termowizję, a wroga zatrzymasz też ogniem, wodą albo wieżowcem przewróconym na drogę. Domy palą się pokój po pokoju, a lód pęka pod ciężarówkami. 16 misji, tryb burzenia budynków i edytor map. Gra 3D w przeglądarce, bez instalowania, także na telefonie.',
+    live: 'https://ac-2137.vercel.app',
+    git: 'https://github.com/SkorczanFFF/ac-2137',
+  },
+  {
     id: 4,
     pic: '/projects/VAT-OFF.jpg',
     title: 'VAT-OFF',
